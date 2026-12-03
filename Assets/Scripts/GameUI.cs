@@ -10,6 +10,12 @@ public class GameUIScript : MonoBehaviour
     public string mainMenu;
     public GameObject pauseButton;
 
+    //public Vector3 playerStartPos, playerStartRot;
+
+    public void OnStart() {
+        playerStartPos = GameSession.playerPosition;
+        playerStartRot = GameSession.playerRotation;
+    }
 
     public void OnStartGame(string nextScene) 
 
@@ -36,6 +42,9 @@ public class GameUIScript : MonoBehaviour
     public void RestartGame()
     
     {
+        //GameSession.playerPosition = playerStartPos;
+        //GameSession.playerRotation = playerStartRot;
+
         Debug.Log("Game Restarted.");
         SceneManager.LoadScene(playGame);
     }
