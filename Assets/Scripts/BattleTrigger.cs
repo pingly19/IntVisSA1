@@ -6,8 +6,25 @@ using UnityEngine.SceneManagement;
 public class BattleTrigger : MonoBehaviour
 {
     private bool playerInRange = false;
+    private Transform player;
 
+    [Header("Battle Settings")]
     public string battleSceneName = "TB Arena - ShauryaP";
+
+    [Header("Enemy Identity")]
+    public string enemyId = "cloudbox_01";
+
+    [Header("Email Information")]
+    public EnemyEmailData emailData = new EnemyEmailData();
+
+    void Start()
+    {
+        // Remove this enemy if it was defeated previously.
+        if (GameSession.IsEnemyDefeated(enemyId))
+        {
+            Destroy(gameObject);
+        }
+    }
 
     void Update()
     {
@@ -25,6 +42,8 @@ public class BattleTrigger : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = true;
+            player = other.transform;
+
             Debug.Log("Press E to battle!");
         }
     }
@@ -34,13 +53,26 @@ public class BattleTrigger : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = false;
+            player = null;
+
             Debug.Log("You left the enemy.");
         }
     }
 
     void EnterBattle()
     {
-        Debug.Log("Entering battle arena!");
+        if (player == null) return;
+
+        GameSession.returnSceneName =
+            SceneManager.GetActiveScene().name;
+
+        GameSession.playerPosition = player.position;
+        GameSession.playerRotation = player.rotation;
+
+        GameSession.currentEnemyId = enemyId;
+        GameSession.currentEmailData = emailData;
+
+        Debug.Log("Entering battle with " + enemyId);
 
         SceneManager.LoadScene(battleSceneName);
     }

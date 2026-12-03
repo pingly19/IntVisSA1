@@ -2,65 +2,58 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class BattleManager : MonoBehaviour
 {
     [Header("Battle Buttons")]
     public Button inspectBtn;
-    public Button verifyBtn;
     public Button reportBtn;
     public Button runBtn;
+    public Button linkBtn;
 
     public GameObject emailPanel;
+    public GameObject successPanel;
 
     [Header("Email UI")]
     public TMP_Text senderAddressText;
     public TMP_Text senderTxt;
     public TMP_Text subjectTxt;
     public TMP_Text bodyTxt;
-    
-
-    [Header("Email Content")]
-    [TextArea(2, 4)]
-
-    public string senderEmail = "CloudBox Support <support@cloudbox-security.com>";
-
-    public string emailSubject = "URGENT: Your account will be suspended!";
-
-    [TextArea(8, 15)]
-    public string emailBody =
-        "Hello,\n\n" +
-        "Your CloudBox account has been temporarily restricted due to unusual activity.\n\n" +
-        "To restore access, you must verify your account within 24 hours. " +
-        "Failure to do so will result in permanent suspension.\n\n" +
-        "Verify your account here:\n" +
-        "https://cloudbox-verify.com/login\n\n" +
-        "Regards,\n" +
-        "CloudBox Security Team";
+    public TMP_Text linkTxt;
+    public TMP_Text regardsTxt;
 
     [Header("Battle Text")]
     public TMP_Text battleMessage;
     public TMP_Text playerHealthText;
     public TMP_Text enemyHealthText;
+    public TMP_Text successExplanationText;
 
     [Header("Health")]
     public int playerHP = 100;
     public int enemyHP = 100;
 
     private bool senderInspected = false;
-    private bool claimVerified = false;
+    private bool linkInspected = false;
     private bool battleOver = false;
 
     void Start()
     {
         inspectBtn.onClick.AddListener(Inspect);
-        verifyBtn.onClick.AddListener(Verify);
         reportBtn.onClick.AddListener(Report);
-        runBtn.onClick.AddListener(TrustEmail);
+        runBtn.onClick.AddListener(Run);
+
+        linkBtn.onClick.RemoveListener(InspectLink);
+        linkBtn.onClick.AddListener(InspectLink);
 
         senderAddressText.color = Color.white;
+        linkTxt.color = Color.white;
 
-        senderAddressText.GetComponent<Button>().onClick.AddListener(InspectSenderAddress);
+        senderAddressText.GetComponent<Button>()
+            .onClick.AddListener(InspectSenderAddress);
+
+        // Load the email belonging to the selected enemy.
+        LoadEnemyEmail();
 
         UpdateHealth();
 
@@ -70,88 +63,115 @@ public class BattleManager : MonoBehaviour
         UpdateButtons();
     }
 
+    void LoadEnemyEmail()
+    {
+        EnemyEmailData data = GameSession.currentEmailData;
+
+        if (data == null)
+        {
+            Debug.LogError("No enemy email data was received!");
+            return;
+        }
+
+        senderTxt.text = "From: " + data.senderName;
+        senderAddressText.text = data.senderAddress;
+        subjectTxt.text = data.subject;
+        bodyTxt.text = data.body;
+        linkTxt.text = data.linkText;
+        regardsTxt.text = data.regards;
+    }
+
     void Inspect()
     {
         if (battleOver) return;
 
         OpenEmail();
     }
-    void Verify()
-    {
-        if (battleOver || claimVerified) return;
 
-        claimVerified = true;
-        enemyHP -= 40;
+    void InspectSenderAddress()
+    {
+        if (senderInspected || battleOver) return;
+
+        senderInspected = true;
+        senderAddressText.color = Color.red;
+
+        enemyHP = Mathf.Max(0, enemyHP - 50);
 
         battleMessage.text =
-            "CLAIM VERIFIED! You checked your account using the " +
-            "official CloudBox website. There is no suspension notice! " +
-            "The email is impersonating a legitimate service.";
+            "SUSPICIOUS SENDER! This email address may not belong " +
+            "to the organisation it claims to represent.";
 
         UpdateHealth();
         UpdateButtons();
-
         CheckInvestigation();
+    }
+
+    public void InspectLink()
+    {
+        if (linkInspected || battleOver) return;
+
+        linkInspected = true;
+        linkTxt.color = Color.red;
+
+        enemyHP = Mathf.Max(0, enemyHP - 50);
+
+        battleMessage.text =
+            "SUSPICIOUS LINK! This link may lead to a fraudulent website.";
+
+        UpdateHealth();
+        UpdateButtons();
+        CheckInvestigation();
+    }
+
+    void CheckInvestigation()
+    {
+        if (senderInspected && linkInspected)
+        {
+            battleMessage.text =
+                "BOTH CLUES DISCOVERED! You identified the suspicious " +
+                "sender and fraudulent link. You can now REPORT the email!";
+        }
     }
 
     void Report()
     {
         if (battleOver) return;
 
-        if (senderInspected && claimVerified)
+        if (senderInspected && linkInspected)
         {
-            enemyHP = 0;
             battleOver = true;
 
-            battleMessage.text =
-                "PHISHING EXPOSED! You identified the suspicious sender " +
-                "and independently verified the claim. " +
-                "The email has been successfully reported!";
+            // Defeat only the current enemy.
+            GameSession.DefeatEnemy(GameSession.currentEnemyId);
 
-            UpdateHealth();
+            // Display the enemy-specific educational information.
+            if (successExplanationText != null &&
+                GameSession.currentEmailData != null)
+            {
+                successExplanationText.text =
+                    GameSession.currentEmailData.educationalExplanation;
+            }
+
+            successPanel.SetActive(true);
+
             UpdateButtons();
+            emailPanel.SetActive(false);
         }
         else
         {
             battleMessage.text =
-                "You haven't gathered enough evidence yet! " +
-                "Inspect the sender and verify the claim first.";
+                "NOT ENOUGH EVIDENCE! Investigate both " +
+                "the sender and the suspicious link first.";
         }
     }
 
-    void TrustEmail()
+    void Run()
     {
         if (battleOver) return;
 
-        playerHP -= 25;
-        playerHP = Mathf.Max(playerHP, 0);
-
-        battleMessage.text =
-            "YOU FELL FOR THE TRAP! The phishing email exploited " +
-            "your trust. You lost 25 HP.";
-
-        UpdateHealth();
-
-        if (playerHP <= 0)
-        {
-            battleOver = true;
-            battleMessage.text =
-                "GAME OVER! The phishing attack succeeded.";
-        }
-
-        UpdateButtons();
-    }
-
-    
-    void CheckInvestigation()
-    {
-        if (senderInspected && claimVerified)
-        {
-            battleMessage.text =
-                "Both clues discovered! You identified the suspicious " +
-                "sender and verified the false account suspension claim. " +
-                "You can now REPORT the email!";
-        }
+        // No defeat is recorded.
+        // The enemy will remain in the exploration scene.
+        SceneManager.LoadScene(GameSession.returnSceneName);
     }
 
     void UpdateHealth()
@@ -159,56 +179,38 @@ public class BattleManager : MonoBehaviour
         playerHealthText.text =
             "PLAYER HP: " + playerHP + " / 100";
 
-        enemyHealthText.text = "PHISHING THREAT: " + enemyHP + " / 100";
+        enemyHealthText.text =
+            "PHISHING THREAT: " + enemyHP + " / 100";
     }
 
     void UpdateButtons()
     {
         inspectBtn.interactable = !battleOver;
 
-        verifyBtn.interactable = !battleOver && !claimVerified;
+        reportBtn.interactable =
+            !battleOver && senderInspected && linkInspected;
 
-        reportBtn.interactable = !battleOver;
         runBtn.interactable = !battleOver;
+
+        linkBtn.interactable =
+            !battleOver && !linkInspected;
+
+        senderAddressText.GetComponent<Button>().interactable =
+            !battleOver && !senderInspected;
     }
 
-
-   public void OpenEmail()
+    public void OpenEmail()
     {
-        senderTxt.text = "From: CloudBox Support";
-
-        senderAddressText.text =
-            "support@cloudb0x-security.com";
-
-        subjectTxt.text = emailSubject;
-        bodyTxt.text = emailBody;
-
         emailPanel.SetActive(true);
     }
-
 
     public void CloseEmail()
     {
         emailPanel.SetActive(false);
     }
 
-    public void InspectSenderAddress()
+    public void ContinueAfterReport()
     {
-        if (senderInspected || battleOver) return;
-
-        senderInspected = true;
-
-        senderAddressText.color = Color.red;
-
-        battleMessage.text =
-            "SUSPICIOUS SENDER! The email address uses cloudb0x " +
-            "instead of cloudbox. Notice the zero replacing the letter O!";
-
-        enemyHP -= 40;
-
-        UpdateHealth();
-        UpdateButtons();
-        CheckInvestigation();
+        SceneManager.LoadScene(GameSession.returnSceneName);
     }
-    
 }
