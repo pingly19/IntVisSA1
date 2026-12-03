@@ -4504,41 +4504,19 @@ MonoBehaviour:
   runBtn: {fileID: 214815007}
   linkBtn: {fileID: 795396841}
   emailPanel: {fileID: 2138189285}
+  successPanel: {fileID: 1521875227}
   senderAddressText: {fileID: 1797317895}
   senderTxt: {fileID: 670240293}
   subjectTxt: {fileID: 1851463756}
   bodyTxt: {fileID: 1988198726}
   linkTxt: {fileID: 795396840}
   regardsTxt: {fileID: 1269571970}
-  senderEmail: CloudBox Support <support@cloudbox-security.com>
-  emailSubject: 'URGENT: Your account will be suspended!'
-  emailBody: 'Hello,
-
-
-    Your CloudBox account has been temporarily restricted
-    due to unusual activity.
-
-
-    To restore access, you must verify your account
-    within 24 hours. Failure to do so will result in permanent suspension.
-
-
-    Verify
-    your account here:
-
-    https://cloudbox-verify.com/login
-
-
-    Regards,
-
-    CloudBox
-    Security Team'
   battleMessage: {fileID: 1585360839}
   playerHealthText: {fileID: 509124853}
   enemyHealthText: {fileID: 790931666}
+  successExplanationText: {fileID: 284904963}
   playerHP: 100
   enemyHP: 100
-  successPanel: {fileID: 1521875227}
 --- !u!4 &1233134924
 Transform:
   m_ObjectHideFlags: 0

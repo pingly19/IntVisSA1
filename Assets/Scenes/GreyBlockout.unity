@@ -6433,6 +6433,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairway_Step1_09
       objectReference: {fileID: 0}
+    - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5446304
@@ -11663,6 +11667,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairway_Step1_04
       objectReference: {fileID: 0}
+    - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5446304
@@ -14296,6 +14304,10 @@ PrefabInstance:
     - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_Name
       value: Stairway_Step1_08
+      objectReference: {fileID: 0}
+    - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_LocalScale.x
@@ -17939,6 +17951,10 @@ PrefabInstance:
     - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_Name
       value: Stairway_Step1_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_LocalScale.x
@@ -23454,6 +23470,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairway_Step1_02
       objectReference: {fileID: 0}
+    - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5446304
@@ -23624,6 +23644,10 @@ PrefabInstance:
     - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_Name
       value: Stairway_Step1_07
+      objectReference: {fileID: 0}
+    - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_LocalScale.x
@@ -26221,6 +26245,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairway_Step1_10
       objectReference: {fileID: 0}
+    - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5446304
@@ -26275,6 +26303,181 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
   m_PrefabInstance: {fileID: 979552783}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &981217402
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 981217408}
+  - component: {fileID: 981217407}
+  - component: {fileID: 981217406}
+  - component: {fileID: 981217405}
+  - component: {fileID: 981217404}
+  - component: {fileID: 981217403}
+  m_Layer: 0
+  m_Name: Bank_Enemy
+  m_TagString: Enemy
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &981217403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981217402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bad4e8ac0019f46b41067763d71859, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPersistence
+--- !u!114 &981217404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981217402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c1a6e6788342646a6aaffebe408a02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleTrigger
+  battleSceneName: TB Arena - ShauryaP
+  enemyId: fakebank_01
+  emailData:
+    senderName: 'Bank Security Team '
+    senderAddress: 'security@yourbank-alert.com '
+    subject: 'URGENT: Unusual activity detected on your account'
+    body: '
+
+      Hello,
+
+      We detected unusual activity on your bank account.
+      Your online banking access has been temporarily restricted.
+
+      To restore
+      access, you must confirm your identity within 24 hours. Failure to do so may
+      result in restricted access to your funds.
+
+'
+    linkText: 'Restore your banking access here:
+
+      https://yourbank-secure-verify.com/login'
+    regards: 'Regards,
+
+      Bank Security Department'
+    educationalExplanation: 'This email uses several common phishing techniques.
+      The sender address is designed to look like an official bank security account,
+      but it uses an unfamiliar domain. The message creates urgency by claiming that
+      your account has been restricted and threatens further consequences if you
+      do not act within 24 hours. The verification link leads to a suspicious website
+      rather than the bank''s official website. Never enter banking credentials or
+      personal information through links in unexpected emails. If you receive a message
+      like this, contact your bank using its official website, app or phone number
+      to verify whether the alert is genuine.
+
+'
+    threatName: Email
+    successHeading: PHISHING SCAM IDENTIFIED!
+--- !u!135 &981217405
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981217402}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &981217406
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981217402}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &981217407
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981217402}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &981217408
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981217402}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 19.69, y: 6.4, z: -6.53}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &985077602
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40091,7 +40294,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &1595203258
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -46237,6 +46440,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairway_Step1_06
       objectReference: {fileID: 0}
+    - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.5446304
@@ -46531,7 +46738,7 @@ GameObject:
   - component: {fileID: 1844957163}
   - component: {fileID: 1844957168}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: CB_Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46550,6 +46757,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleTrigger
   battleSceneName: TB Arena - ShauryaP
+  enemyId: cloudbox_01
+  emailData:
+    senderName: CloudBox Support
+    senderAddress: support@cloudb0x-security.com
+    subject: 'URGENT: Your account will be suspended!'
+    body: 'Your CloudBox account has been temporarily restricted due to unusual activity.
+
+
+      To
+      restore access, you must verify your account within 24 hours. Failure to do
+      so will result in permanent suspension.'
+    linkText: 'Verify your account here:
+
+      https://cloudbox-verify.com/login'
+    regards: 'Regards,
+
+      CloudBox Security Team'
+    educationalExplanation: This email uses a misleading sender address and a fraudulent
+      verification link. Always check the sender and visit official websites independently.
+    threatName: Email
+    successHeading: PHISHING SCAM IDENTIFIED!
 --- !u!135 &1844957164
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -51910,6 +52138,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairway_Step1_05
       objectReference: {fileID: 0}
+    - target: {fileID: 158920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 458920, guid: 50b9427b8c7174cf7b608127167efe2b, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.61101
@@ -53884,6 +54116,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stairway_Slope1_1
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: f58fece08ada941f59bef551f9fbecce, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: f58fece08ada941f59bef551f9fbecce, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.518613
@@ -53946,5 +54182,6 @@ SceneRoots:
   - {fileID: 934032216}
   - {fileID: 1107501841}
   - {fileID: 1844957167}
+  - {fileID: 981217408}
   - {fileID: 654439132}
   - {fileID: 1595203261}

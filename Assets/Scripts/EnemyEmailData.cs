@@ -24,9 +24,13 @@ public class EnemyEmailData
     [TextArea(2, 4)]
     public string regards = "Regards,\nCloudBox Security Team";
 
-    [Header("Educational Information")]
-    [TextArea(3, 8)]
+
+    [TextArea(2, 4)]
     public string educationalExplanation =
-        "This email uses a misleading sender address and a fraudulent verification link. " +
-        "Always check the sender and visit official websites independently.";
+        "The sender address imitates a legitimate organisation, while the verification link leads to an unrelated domain.\n\n" +
+        "Always check the sender and access services through their official websites.";
+
+    [Header("Success Panel")]
+    public string threatName = "PHISHING SCAM";
+    public string successHeading = "PHISHING SCAM IDENTIFIED!";
 }

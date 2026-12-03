@@ -12,6 +12,7 @@ public class BattleManager : MonoBehaviour
     public Button runBtn;
     public Button linkBtn;
 
+    [Header("Panels")]
     public GameObject emailPanel;
     public GameObject successPanel;
 
@@ -22,6 +23,7 @@ public class BattleManager : MonoBehaviour
     public TMP_Text bodyTxt;
     public TMP_Text linkTxt;
     public TMP_Text regardsTxt;
+    public TMP_Text successHeadingText;
 
     [Header("Battle Text")]
     public TMP_Text battleMessage;
@@ -36,6 +38,8 @@ public class BattleManager : MonoBehaviour
     private bool senderInspected = false;
     private bool linkInspected = false;
     private bool battleOver = false;
+
+    private EnemyEmailData currentEmail;
 
     void Start()
     {
@@ -52,8 +56,12 @@ public class BattleManager : MonoBehaviour
         senderAddressText.GetComponent<Button>()
             .onClick.AddListener(InspectSenderAddress);
 
-        // Load the email belonging to the selected enemy.
+        currentEmail = GameSession.currentEmailData;
+
         LoadEnemyEmail();
+
+        if (successPanel != null)
+            successPanel.SetActive(false);
 
         UpdateHealth();
 
@@ -65,20 +73,18 @@ public class BattleManager : MonoBehaviour
 
     void LoadEnemyEmail()
     {
-        EnemyEmailData data = GameSession.currentEmailData;
-
-        if (data == null)
+        if (currentEmail == null)
         {
             Debug.LogError("No enemy email data was received!");
             return;
         }
 
-        senderTxt.text = "From: " + data.senderName;
-        senderAddressText.text = data.senderAddress;
-        subjectTxt.text = data.subject;
-        bodyTxt.text = data.body;
-        linkTxt.text = data.linkText;
-        regardsTxt.text = data.regards;
+        senderTxt.text = "From: " + currentEmail.senderName;
+        senderAddressText.text = currentEmail.senderAddress;
+        subjectTxt.text = currentEmail.subject;
+        bodyTxt.text = currentEmail.body;
+        linkTxt.text = currentEmail.linkText;
+        regardsTxt.text = currentEmail.regards;
     }
 
     void Inspect()
@@ -133,6 +139,8 @@ public class BattleManager : MonoBehaviour
         }
     }
 
+        
+        
     void Report()
     {
         if (battleOver) return;
@@ -141,15 +149,22 @@ public class BattleManager : MonoBehaviour
         {
             battleOver = true;
 
-            // Defeat only the current enemy.
             GameSession.DefeatEnemy(GameSession.currentEnemyId);
 
-            // Display the enemy-specific educational information.
-            if (successExplanationText != null &&
-                GameSession.currentEmailData != null)
+            EnemyEmailData data = GameSession.currentEmailData;
+
+            if (data != null)
             {
-                successExplanationText.text =
-                    GameSession.currentEmailData.educationalExplanation;
+                if (successHeadingText != null)
+                {
+                    successHeadingText.text = data.successHeading;
+                }
+
+                if (successExplanationText != null)
+                {
+                    successExplanationText.text =
+                        data.educationalExplanation;
+                }
             }
 
             successPanel.SetActive(true);
@@ -165,12 +180,12 @@ public class BattleManager : MonoBehaviour
         }
     }
 
+
+
     void Run()
     {
         if (battleOver) return;
 
-        // No defeat is recorded.
-        // The enemy will remain in the exploration scene.
         SceneManager.LoadScene(GameSession.returnSceneName);
     }
 
@@ -179,8 +194,16 @@ public class BattleManager : MonoBehaviour
         playerHealthText.text =
             "PLAYER HP: " + playerHP + " / 100";
 
+        string threatLabel = "PHISHING THREAT";
+
+        if (currentEmail != null &&
+            !string.IsNullOrWhiteSpace(currentEmail.threatName))
+        {
+            threatLabel = currentEmail.threatName;
+        }
+
         enemyHealthText.text =
-            "PHISHING THREAT: " + enemyHP + " / 100";
+            threatLabel + ": " + enemyHP + " / 100";
     }
 
     void UpdateButtons()
