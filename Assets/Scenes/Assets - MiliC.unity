@@ -2436,7 +2436,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 100000, guid: b55b61236e52a4cbab3506d79e3488c4, type: 3}
       propertyPath: m_Name
-      value: Floor_Third_03_Strip_2x6 (121)
+      value: Floor_Third_03_Strip4_2
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b55b61236e52a4cbab3506d79e3488c4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4658,7 +4658,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 100000, guid: b55b61236e52a4cbab3506d79e3488c4, type: 3}
       propertyPath: m_Name
-      value: Floor_Third_03_Strip_2x6 (187)
+      value: Floor_Third_03_Strip6_1
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b55b61236e52a4cbab3506d79e3488c4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -34661,7 +34661,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 100000, guid: b55b61236e52a4cbab3506d79e3488c4, type: 3}
       propertyPath: m_Name
-      value: Floor_Third_03_Strip_2x6 (122)
+      value: Floor_Third_03_Strip4_1
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b55b61236e52a4cbab3506d79e3488c4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -36640,7 +36640,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 100000, guid: b55b61236e52a4cbab3506d79e3488c4, type: 3}
       propertyPath: m_Name
-      value: Floor_Third_03_Strip_2x6 (27)
+      value: Floor_Third_03_Strip2_1
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b55b61236e52a4cbab3506d79e3488c4, type: 3}
       propertyPath: m_LocalPosition.x
