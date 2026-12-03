@@ -14,6 +14,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TB Arena - ShauryaP.unity
     guid: f0473f65fd5cb6a46a8e5cbdbe5d9bcf
+  - enabled: 1
+    path: Assets/Scenes/0_UI_Chhavi.unity
+    guid: 6b5b5ab455de24a46877432fdfa78068
+  - enabled: 1
+    path: Assets/Scenes/Assets - MiliC.unity
+    guid: 7616defee2532694aae5fc39a85b92f3
+  - enabled: 1
+    path: Assets/Scenes/TB Arena - 1 Chhavi G.unity
+    guid: af9df641612032b46b8005c51873d790
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

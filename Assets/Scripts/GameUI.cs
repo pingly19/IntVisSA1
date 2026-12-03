@@ -6,11 +6,17 @@ using UnityEngine.SceneManagement;
 
 public class GameUIScript : MonoBehaviour
 {
+    public string playGame;
+    public string mainMenu;
+    public GameObject pauseButton;
+
+
     public void OnStartGame(string nextScene) 
 
     {
         Debug.Log("Next Scene Loaded.");
-        SceneManager.LoadScene(nextScene);
+        SceneManager.LoadScene(playGame);
+        Object.DontDestroyOnLoad(this.pauseButton);
     }
 
     public void PauseGame()
@@ -27,18 +33,18 @@ public class GameUIScript : MonoBehaviour
         Time.timeScale = 1f;
     }
     
-    public void RestartGame(int index)
+    public void RestartGame()
     
     {
         Debug.Log("Game Restarted.");
-        SceneManager.GetSceneAt(index);
+        SceneManager.LoadScene(playGame);
     }
 
     public void MainMenu(int index)
     
     {
         Debug.Log("MainMenu.");
-        SceneManager.GetSceneAt(index);
+        SceneManager.LoadScene(mainMenu);
     }
 
     public void QuitApplication() 
@@ -47,15 +53,6 @@ public class GameUIScript : MonoBehaviour
         Debug.Log("The Application has quit.");
         Application.Quit();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
+    
