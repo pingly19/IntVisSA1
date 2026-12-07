@@ -12,6 +12,10 @@ public class BattleManager : MonoBehaviour
     public Button runBtn;
     public Button linkBtn;
 
+    [Header("Mouse Tutorial")]
+    public bool isMouseTutorial = false;
+    public Button nextDialogueBtn;
+
     [Header("Panels")]
     public GameObject emailPanel;
     public GameObject successPanel;
@@ -39,9 +43,10 @@ public class BattleManager : MonoBehaviour
     private bool linkInspected;
     private bool battleOver;
 
+    private int mouseIntroStep = 0;
+
     private string currentEnemyId;
     private EnemyEmailData currentEmail;
-
 
     void Start()
     {
@@ -50,11 +55,15 @@ public class BattleManager : MonoBehaviour
 
         senderAddressButton = senderAddressText.GetComponent<Button>();
 
-        // Connect button actions.
         inspectBtn.onClick.AddListener(Inspect);
         reportBtn.onClick.AddListener(Report);
         runBtn.onClick.AddListener(Run);
         linkBtn.onClick.AddListener(InspectLink);
+
+        if (nextDialogueBtn != null)
+        {
+            nextDialogueBtn.onClick.AddListener(AdvanceMouseIntro);
+        }
 
         if (senderAddressButton != null)
         {
@@ -62,22 +71,17 @@ public class BattleManager : MonoBehaviour
         }
         else
         {
-            Debug.LogError(
-                "The sender address TMP object needs a Button component."
-            );
+            Debug.LogError("Sender address needs a Button component.");
         }
 
-        // Restore previously discovered clues.
         senderInspected =
             GameSession.IsSenderInspected(currentEnemyId);
 
         linkInspected =
             GameSession.IsLinkInspected(currentEnemyId);
 
-        // Restore the enemy's correct form.
         UpdateEnemyForm();
 
-        // Restore clue colours.
         senderAddressText.color =
             senderInspected ? Color.red : Color.white;
 
@@ -89,10 +93,62 @@ public class BattleManager : MonoBehaviour
 
         LoadEnemyEmail();
 
-        battleMessage.text =
-            "A suspicious email has arrived! Investigate it carefully.";
+        if (isMouseTutorial)
+        {
+            StartMouseTutorial();
+        }
+        else
+        {
+            if (nextDialogueBtn != null)
+                nextDialogueBtn.gameObject.SetActive(false);
 
-        UpdateButtons();
+            battleMessage.text =
+                "A suspicious email has arrived! Investigate it carefully.";
+
+            UpdateButtons();
+        }
+    }
+
+    void StartMouseTutorial()
+    {
+        mouseIntroStep = 0;
+
+        if (emailPanel != null)
+            emailPanel.SetActive(false);
+
+        if (nextDialogueBtn != null)
+            nextDialogueBtn.gameObject.SetActive(true);
+
+        inspectBtn.interactable = false;
+        reportBtn.interactable = false;
+        runBtn.interactable = false;
+        linkBtn.interactable = false;
+
+        if (senderAddressButton != null)
+            senderAddressButton.interactable = false;
+
+        battleMessage.text =
+            "You might be wondering why everything around here is made of paper. " +
+            "Well, every message that enters this inbox takes shape. " +
+            "Some are carefully folded, some are disguised, and some are nothing " +
+            "but unwanted clutter. Your job is to figure out which is which.";
+    }
+
+    void AdvanceMouseIntro()
+    {
+        if (!isMouseTutorial || mouseIntroStep != 0)
+            return;
+
+        mouseIntroStep = 1;
+
+        battleMessage.text =
+            "Let's put that knowledge to the test! I've sent you an email. " +
+            "Click Inspect to open it, and we'll investigate it together.";
+
+        if (nextDialogueBtn != null)
+            nextDialogueBtn.gameObject.SetActive(false);
+
+        inspectBtn.interactable = true;
     }
 
     void LoadEnemyEmail()
@@ -116,6 +172,15 @@ public class BattleManager : MonoBehaviour
         if (battleOver) return;
 
         OpenEmail();
+
+        if (isMouseTutorial)
+        {
+            inspectBtn.interactable = false;
+
+            battleMessage.text =
+                "Good! Now let's learn how to investigate this email. " +
+                "We'll look at it together.";
+        }
     }
 
     void InspectSenderAddress()
@@ -160,7 +225,6 @@ public class BattleManager : MonoBehaviour
     void RevealEnemy()
     {
         GameSession.revealedEnemyIds.Add(currentEnemyId);
-
         UpdateEnemyForm();
     }
 
