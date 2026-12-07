@@ -16,6 +16,10 @@ public class BattleManager : MonoBehaviour
     public GameObject emailPanel;
     public GameObject successPanel;
 
+    [Header("Enemy Forms")]
+    public GameObject disguisedForm;
+    public GameObject revealedForm;
+
     [Header("Email UI")]
     public TMP_Text senderAddressText;
     public TMP_Text senderTxt;
@@ -27,43 +31,63 @@ public class BattleManager : MonoBehaviour
 
     [Header("Battle Text")]
     public TMP_Text battleMessage;
-    public TMP_Text playerHealthText;
-    public TMP_Text enemyHealthText;
     public TMP_Text successExplanationText;
 
-    [Header("Health")]
-    public int playerHP = 100;
-    public int enemyHP = 100;
+    private Button senderAddressButton;
 
-    private bool senderInspected = false;
-    private bool linkInspected = false;
-    private bool battleOver = false;
+    private bool senderInspected;
+    private bool linkInspected;
+    private bool battleOver;
 
+    private string currentEnemyId;
     private EnemyEmailData currentEmail;
+
 
     void Start()
     {
+        currentEnemyId = GameSession.currentEnemyId;
+        currentEmail = GameSession.currentEmailData;
+
+        senderAddressButton = senderAddressText.GetComponent<Button>();
+
+        // Connect button actions.
         inspectBtn.onClick.AddListener(Inspect);
         reportBtn.onClick.AddListener(Report);
         runBtn.onClick.AddListener(Run);
-
-        linkBtn.onClick.RemoveListener(InspectLink);
         linkBtn.onClick.AddListener(InspectLink);
 
-        senderAddressText.color = Color.white;
-        linkTxt.color = Color.white;
+        if (senderAddressButton != null)
+        {
+            senderAddressButton.onClick.AddListener(InspectSenderAddress);
+        }
+        else
+        {
+            Debug.LogError(
+                "The sender address TMP object needs a Button component."
+            );
+        }
 
-        senderAddressText.GetComponent<Button>()
-            .onClick.AddListener(InspectSenderAddress);
+        // Restore previously discovered clues.
+        senderInspected =
+            GameSession.IsSenderInspected(currentEnemyId);
 
-        currentEmail = GameSession.currentEmailData;
+        linkInspected =
+            GameSession.IsLinkInspected(currentEnemyId);
 
-        LoadEnemyEmail();
+        // Restore the enemy's correct form.
+        UpdateEnemyForm();
+
+        // Restore clue colours.
+        senderAddressText.color =
+            senderInspected ? Color.red : Color.white;
+
+        linkTxt.color =
+            linkInspected ? Color.red : Color.white;
 
         if (successPanel != null)
             successPanel.SetActive(false);
 
-        UpdateHealth();
+        LoadEnemyEmail();
 
         battleMessage.text =
             "A suspicious email has arrived! Investigate it carefully.";
@@ -99,15 +123,17 @@ public class BattleManager : MonoBehaviour
         if (senderInspected || battleOver) return;
 
         senderInspected = true;
+
+        GameSession.InspectSender(currentEnemyId);
+
         senderAddressText.color = Color.red;
 
-        enemyHP = Mathf.Max(0, enemyHP - 50);
+        RevealEnemy();
 
         battleMessage.text =
             "SUSPICIOUS SENDER! This email address may not belong " +
             "to the organisation it claims to represent.";
 
-        UpdateHealth();
         UpdateButtons();
         CheckInvestigation();
     }
@@ -117,16 +143,37 @@ public class BattleManager : MonoBehaviour
         if (linkInspected || battleOver) return;
 
         linkInspected = true;
+
+        GameSession.InspectLink(currentEnemyId);
+
         linkTxt.color = Color.red;
 
-        enemyHP = Mathf.Max(0, enemyHP - 50);
+        RevealEnemy();
 
         battleMessage.text =
             "SUSPICIOUS LINK! This link may lead to a fraudulent website.";
 
-        UpdateHealth();
         UpdateButtons();
         CheckInvestigation();
+    }
+
+    void RevealEnemy()
+    {
+        GameSession.revealedEnemyIds.Add(currentEnemyId);
+
+        UpdateEnemyForm();
+    }
+
+    void UpdateEnemyForm()
+    {
+        bool isRevealed =
+            GameSession.IsEnemyRevealed(currentEnemyId);
+
+        if (disguisedForm != null)
+            disguisedForm.SetActive(!isRevealed);
+
+        if (revealedForm != null)
+            revealedForm.SetActive(isRevealed);
     }
 
     void CheckInvestigation()
@@ -139,8 +186,6 @@ public class BattleManager : MonoBehaviour
         }
     }
 
-        
-        
     void Report()
     {
         if (battleOver) return;
@@ -149,28 +194,25 @@ public class BattleManager : MonoBehaviour
         {
             battleOver = true;
 
-            GameSession.DefeatEnemy(GameSession.currentEnemyId);
+            GameSession.DefeatEnemy(currentEnemyId);
 
-            EnemyEmailData data = GameSession.currentEmailData;
-
-            if (data != null)
+            if (currentEmail != null)
             {
                 if (successHeadingText != null)
-                {
-                    successHeadingText.text = data.successHeading;
-                }
+                    successHeadingText.text = currentEmail.successHeading;
 
                 if (successExplanationText != null)
-                {
                     successExplanationText.text =
-                        data.educationalExplanation;
-                }
+                        currentEmail.educationalExplanation;
             }
 
-            successPanel.SetActive(true);
+            if (successPanel != null)
+                successPanel.SetActive(true);
 
             UpdateButtons();
-            emailPanel.SetActive(false);
+
+            if (emailPanel != null)
+                emailPanel.SetActive(false);
         }
         else
         {
@@ -180,30 +222,11 @@ public class BattleManager : MonoBehaviour
         }
     }
 
-
-
     void Run()
     {
         if (battleOver) return;
 
         SceneManager.LoadScene(GameSession.returnSceneName);
-    }
-
-    void UpdateHealth()
-    {
-        playerHealthText.text =
-            "PLAYER HP: " + playerHP + " / 100";
-
-        string threatLabel = "PHISHING THREAT";
-
-        if (currentEmail != null &&
-            !string.IsNullOrWhiteSpace(currentEmail.threatName))
-        {
-            threatLabel = currentEmail.threatName;
-        }
-
-        enemyHealthText.text =
-            threatLabel + ": " + enemyHP + " / 100";
     }
 
     void UpdateButtons()
@@ -218,8 +241,11 @@ public class BattleManager : MonoBehaviour
         linkBtn.interactable =
             !battleOver && !linkInspected;
 
-        senderAddressText.GetComponent<Button>().interactable =
-            !battleOver && !senderInspected;
+        if (senderAddressButton != null)
+        {
+            senderAddressButton.interactable =
+                !battleOver && !senderInspected;
+        }
     }
 
     public void OpenEmail()

@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/0_UI_Chhavi.unity
     guid: 6b5b5ab455de24a46877432fdfa78068
   - enabled: 1
-    path: Assets/Scenes/GreyBlockout.unity
+    path: Assets/Scenes/PlatformingArea.unity
     guid: 535f6ffde64404a4693191fe3679e2d6
   - enabled: 1
     path: Assets/Scenes/TB Arena - ShauryaP.unity

@@ -17,13 +17,25 @@ public class BattleTrigger : MonoBehaviour
     [Header("Email Information")]
     public EnemyEmailData emailData = new EnemyEmailData();
 
+     [Header("Enemy Forms")]
+    public GameObject disguisedForm;
+    public GameObject revealedForm;
+
     void Start()
     {
-        // Remove this enemy if it was defeated previously.
         if (GameSession.IsEnemyDefeated(enemyId))
         {
             Destroy(gameObject);
+            return;
         }
+
+        bool isRevealed = GameSession.IsEnemyRevealed(enemyId);
+
+        if (disguisedForm != null)
+            disguisedForm.SetActive(!isRevealed);
+
+        if (revealedForm != null)
+            revealedForm.SetActive(isRevealed);
     }
 
     void Update()
