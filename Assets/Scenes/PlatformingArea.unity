@@ -28745,32 +28745,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1c1a6e6788342646a6aaffebe408a02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleTrigger
-  battleSceneName: TB Arena - ShauryaP
-  enemyId: cloudbox_01
+  battleSceneName: TB Arena - MouseTutorialTest
+  enemyId: wise_mouse_tutorial
   emailData:
-    senderName: CloudBox Support
-    senderAddress: support@cloudb0x-security.com
-    subject: 'URGENT: Your account will be suspended!'
-    body: 'Your CloudBox account has been temporarily restricted due to unusual activity.
+    senderName: 'From: The Wise Mouse '
+    senderAddress: 'thewisemouse@omnipresent.com '
+    subject: 'A Note from Wise Mouse '
+    body: "Welcome to the inbox!\r\n\r\nYou see, not every message that finds its
+      way here deserves your attention. Some are genuine, some pretend to be something
+      they're not, and others are simply unwanted clutter.\r\nLearning to tell them
+      apart is an important skill.\r\nTake a moment to look around. Read the sender's
+      address, pay attention to the subject, and think carefully before trusting
+      any links. \r\nRemember, things aren't always what they seem!\r\n"
+    linkText: Hover over me and click!
+    regards: 'Good luck,
 
+      Wise Mouse
 
-      To
-      restore access, you must verify your account within 24 hours. Failure to do
-      so will result in permanent suspension.'
-    linkText: 'Verify your account here:
-
-      https://cloudbox-verify.com/login'
-    regards: 'Regards,
-
-      CloudBox Security Team'
-    educationalExplanation: 'The sender address imitates a legitimate organisation,
-      while the verification link leads to an unrelated domain.
-
-
-      Always check
-      the sender and access services through their official websites.'
-    threatName: PHISHING SCAM
-    successHeading: PHISHING SCAM IDENTIFIED!
+'
+    educationalExplanation: meow
+    threatName: Tutorial
+    successHeading: TutorialOver
   disguisedForm: {fileID: 183491412}
   revealedForm: {fileID: 966196794}
 --- !u!135 &1054212201
@@ -29924,7 +29919,7 @@ Transform:
   m_GameObject: {fileID: 1107501837}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -51.28, y: 1.996, z: -7.56}
+  m_LocalPosition: {x: -26.94, y: 1.996, z: -7.56}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

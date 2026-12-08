@@ -15,6 +15,8 @@ public class BattleManager : MonoBehaviour
     [Header("Mouse Tutorial")]
     public bool isMouseTutorial = false;
     public Button nextDialogueBtn;
+    public GameObject wiseMouseEmailPanel;
+    public Button wiseMouseCloseBtn;
 
     [Header("Panels")]
     public GameObject emailPanel;
@@ -55,25 +57,22 @@ public class BattleManager : MonoBehaviour
 
         senderAddressButton = senderAddressText.GetComponent<Button>();
 
+        // Connect gameplay buttons.
         inspectBtn.onClick.AddListener(Inspect);
         reportBtn.onClick.AddListener(Report);
         runBtn.onClick.AddListener(Run);
         linkBtn.onClick.AddListener(InspectLink);
 
+        // Connect tutorial dialogue button.
         if (nextDialogueBtn != null)
-        {
             nextDialogueBtn.onClick.AddListener(AdvanceMouseIntro);
-        }
 
         if (senderAddressButton != null)
-        {
             senderAddressButton.onClick.AddListener(InspectSenderAddress);
-        }
         else
-        {
             Debug.LogError("Sender address needs a Button component.");
-        }
 
+        // Restore previously discovered clues.
         senderInspected =
             GameSession.IsSenderInspected(currentEnemyId);
 
@@ -99,8 +98,14 @@ public class BattleManager : MonoBehaviour
         }
         else
         {
+            if (wiseMouseEmailPanel != null)
+                wiseMouseEmailPanel.SetActive(false);
+
             if (nextDialogueBtn != null)
                 nextDialogueBtn.gameObject.SetActive(false);
+
+            if (emailPanel != null)
+                emailPanel.SetActive(false);
 
             battleMessage.text =
                 "A suspicious email has arrived! Investigate it carefully.";
@@ -109,53 +114,81 @@ public class BattleManager : MonoBehaviour
         }
     }
 
+    // -------------------------
+    // MOUSE TUTORIAL
+    // -------------------------
+
     void StartMouseTutorial()
     {
         mouseIntroStep = 0;
 
+        // Neither email panel is shown during the introduction.
         if (emailPanel != null)
             emailPanel.SetActive(false);
+
+        if (wiseMouseEmailPanel != null)
+            wiseMouseEmailPanel.SetActive(false);
 
         if (nextDialogueBtn != null)
             nextDialogueBtn.gameObject.SetActive(true);
 
         inspectBtn.interactable = false;
         reportBtn.interactable = false;
-        runBtn.interactable = false;
+        runBtn.interactable = true;
         linkBtn.interactable = false;
 
         if (senderAddressButton != null)
             senderAddressButton.interactable = false;
 
         battleMessage.text =
-            "You might be wondering why everything around here is made of paper. " +
-            "Well, every message that enters this inbox takes shape. " +
-            "Some are carefully folded, some are disguised, and some are nothing " +
-            "but unwanted clutter. Your job is to figure out which is which.";
+            "Welcome to the inbox! You might be wondering why " +
+            "everything around here is made of paper. Well, every " +
+            "message that enters this inbox takes shape. Some are " +
+            "carefully folded, some are disguised, and some are " +
+            "nothing but unwanted clutter.";
     }
 
     void AdvanceMouseIntro()
     {
-        if (!isMouseTutorial || mouseIntroStep != 0)
+        if (!isMouseTutorial)
             return;
 
-        mouseIntroStep = 1;
+        mouseIntroStep++;
 
-        battleMessage.text =
-            "Let's put that knowledge to the test! I've sent you an email. " +
-            "Click Inspect to open it, and we'll investigate it together.";
+        if (mouseIntroStep == 1)
+        {
+            battleMessage.text =
+                "Not every message deserves your attention. Some are " +
+                "genuine, while others pretend to be something they're " +
+                "not. Learning to tell them apart is an important skill. " +
+                "Always look carefully before you trust what you see!";
+        }
+        else if (mouseIntroStep == 2)
+        {
+            battleMessage.text =
+                "Let's put that to the test! I've received an email " +
+                "that needs investigating. Click Inspect to open it, " +
+                "and we'll figure out whether it's genuine or a trick.";
 
-        if (nextDialogueBtn != null)
-            nextDialogueBtn.gameObject.SetActive(false);
+            if (nextDialogueBtn != null)
+                nextDialogueBtn.gameObject.SetActive(false);
 
-        inspectBtn.interactable = true;
+            inspectBtn.interactable = true;
+            runBtn.interactable = true;
+        }
     }
+
+    // -------------------------
+    // EMAIL
+    // -------------------------
 
     void LoadEnemyEmail()
     {
         if (currentEmail == null)
         {
-            Debug.LogError("No enemy email data was received!");
+            Debug.LogError(
+                "No enemy email data was received! Check the BattleTrigger email data."
+            );
             return;
         }
 
@@ -175,13 +208,15 @@ public class BattleManager : MonoBehaviour
 
         if (isMouseTutorial)
         {
-            inspectBtn.interactable = false;
-
             battleMessage.text =
-                "Good! Now let's learn how to investigate this email. " +
-                "We'll look at it together.";
+                "Take your time and examine the email carefully. " +
+                "Pay attention to the sender and the link.";
         }
     }
+
+    // -------------------------
+    // INVESTIGATION
+    // -------------------------
 
     void InspectSenderAddress()
     {
@@ -224,7 +259,7 @@ public class BattleManager : MonoBehaviour
 
     void RevealEnemy()
     {
-        GameSession.revealedEnemyIds.Add(currentEnemyId);
+        GameSession.RevealEnemy(currentEnemyId);
         UpdateEnemyForm();
     }
 
@@ -249,6 +284,10 @@ public class BattleManager : MonoBehaviour
                 "sender and fraudulent link. You can now REPORT the email!";
         }
     }
+
+    // -------------------------
+    // REPORT
+    // -------------------------
 
     void Report()
     {
@@ -286,6 +325,10 @@ public class BattleManager : MonoBehaviour
         }
     }
 
+    // -------------------------
+    // RUN / BUTTONS
+    // -------------------------
+
     void Run()
     {
         if (battleOver) return;
@@ -314,12 +357,14 @@ public class BattleManager : MonoBehaviour
 
     public void OpenEmail()
     {
-        emailPanel.SetActive(true);
+        if (emailPanel != null)
+            emailPanel.SetActive(true);
     }
 
     public void CloseEmail()
     {
-        emailPanel.SetActive(false);
+        if (emailPanel != null)
+            emailPanel.SetActive(false);
     }
 
     public void ContinueAfterReport()
