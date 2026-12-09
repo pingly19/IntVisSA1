@@ -2,14 +2,7 @@ fileFormatVersion: 2
 guid: 4ed3a03122ff4d3593838eb32969a21e
 NativeFormatImporter:
   externalObjects: {}
-  mainObjectFileID: 11400000
+  mainObjectFileID: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 431148
-  packageName: Stylized FPS UI Lite
-  packageVersion: 1.0
-  assetPath: Assets/StylizedFPSUI_Lite/Font/Rajdhani-Medium SDF Dynamic.asset
-  uploadId: 1052698
