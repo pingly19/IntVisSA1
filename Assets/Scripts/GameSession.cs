@@ -64,4 +64,16 @@ public static class GameSession
         linkInspectedEnemyIds.Add(enemyId);
         RevealEnemy(enemyId);
     }
+
+    // Checks whether every required enemy has been defeated.
+    public static bool AreAllEnemiesDefeated(string[] requiredEnemyIds)
+    {
+        foreach (string enemyId in requiredEnemyIds)
+        {
+            if (!IsEnemyDefeated(enemyId))
+                return false;
+        }
+
+        return true;
+    }
 }
