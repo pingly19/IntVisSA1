@@ -13167,7 +13167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1c1a6e6788342646a6aaffebe408a02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleTrigger
-  battleSceneName: TB Arena - ShauryaP
+  battleSceneName: TB Arena - ShauryaP 1
   enemyId: crane_spam_01
   emailData:
     senderName: MegaDeals Daily
@@ -29279,7 +29279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1c1a6e6788342646a6aaffebe408a02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleTrigger
-  battleSceneName: TB Arena - ShauryaP
+  battleSceneName: TB Arena - ShauryaP 1
   enemyId: wise_mouse_tutorial_01
   emailData:
     senderName: The Wise Mouse
@@ -40427,7 +40427,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1c1a6e6788342646a6aaffebe408a02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleTrigger
-  battleSceneName: TB Arena - ShauryaP
+  battleSceneName: TB Arena - ShauryaP 1
   enemyId: Fox
   emailData:
     senderName: CloudBox Support
