@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 499478827dcf417fb0781c5aa4510b5f
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Prefabs/Sample/Popup_Btn_Cancel.prefab
+  uploadId: 1052698

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 825de51943644b7db8bed1a852ed4f38
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Scripts/Runtime/Widgets/PopupBtnCancel.cs
+  uploadId: 1052698

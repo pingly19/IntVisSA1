@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1d63e1b0c7ff4535b224035eeadda46c
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Shaders/UIGammaBlend.cginc
+  uploadId: 1052698

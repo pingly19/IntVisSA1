@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e688f489eb0b40d794192e90773d9d01
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Prefabs/Sample/HUD_Weapon.prefab
+  uploadId: 1052698

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: e6b8f1331951475fb40cfc83742b752f
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Shaders/UI_DefaultGammaBlend.shader
+  uploadId: 1052698

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 144080cc1cc34c0fb78a551ead433a46
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Scripts/Runtime/Input/UIEventSystemBridge.cs
+  uploadId: 1052698

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 991114f4dcc847829b128a55ff212c9b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Scripts/Runtime/HUD/HUDWeapon.cs
+  uploadId: 1052698

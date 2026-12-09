@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f2fb002a858048fd84ddbc6219b4fcb8
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Prefabs/Sample/Popup_Btn_Confirm.prefab
+  uploadId: 1052698

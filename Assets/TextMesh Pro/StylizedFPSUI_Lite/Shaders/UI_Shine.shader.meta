@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: b0344ec503524d3088b59a403931ee80
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Shaders/UI_Shine.shader
+  uploadId: 1052698

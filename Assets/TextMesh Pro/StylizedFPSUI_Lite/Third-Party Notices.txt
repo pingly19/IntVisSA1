@@ -1,0 +1,8 @@
+This asset is governed by the Asset Store EULA; however, the following components are governed by the licenses indicated below:
+
+A. Rajdhani
+SIL Open Font License, Version 1.1
+Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
+Files: Font/Rajdhani-Bold.ttf, Font/Rajdhani-SemiBold.ttf, Font/Rajdhani-Medium.ttf
+       and the TextMesh Pro font assets made from them (Font/*SDF*.asset).
+License text: Font/LICENSE.txt (also available at https://openfontlicense.org)

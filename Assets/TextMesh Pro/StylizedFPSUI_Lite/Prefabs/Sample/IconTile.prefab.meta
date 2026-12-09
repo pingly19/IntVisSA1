@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 346524e4b3e14d5dac9994b68b7062d8
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Prefabs/Sample/IconTile.prefab
+  uploadId: 1052698

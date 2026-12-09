@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6dfd061fa9e34accb233a58118e8a87b
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Prefabs/Sample/Toast.prefab
+  uploadId: 1052698

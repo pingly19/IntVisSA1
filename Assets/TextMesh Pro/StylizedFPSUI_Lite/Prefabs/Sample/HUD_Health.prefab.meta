@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 19319f80af91464d84949f037e908adc
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Prefabs/Sample/HUD_Health.prefab
+  uploadId: 1052698

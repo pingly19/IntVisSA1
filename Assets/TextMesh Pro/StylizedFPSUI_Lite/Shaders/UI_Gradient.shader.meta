@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 82cf56108b314081ac3aec8e679a5097
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Shaders/UI_Gradient.shader
+  uploadId: 1052698

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8cc0991143f645c59c19fc7544aea7c7
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Materials/Shine.mat
+  uploadId: 1052698

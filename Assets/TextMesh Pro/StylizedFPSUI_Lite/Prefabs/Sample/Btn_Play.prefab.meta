@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f93d4ede8b704de1a2a25ea35ae3dd81
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/StylizedFPSUI_Lite/Prefabs/Sample/Btn_Play.prefab
+  uploadId: 1052698
