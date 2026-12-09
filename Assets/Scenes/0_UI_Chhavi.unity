@@ -824,8 +824,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c724c528bd414d80b34967b0ab01c875, type: 2}
-  m_sharedMaterial: {fileID: -3178232304885654712, guid: c724c528bd414d80b34967b0ab01c875, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1523,8 +1523,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: QUIT
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c724c528bd414d80b34967b0ab01c875, type: 2}
-  m_sharedMaterial: {fileID: -3178232304885654712, guid: c724c528bd414d80b34967b0ab01c875, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3899,8 +3899,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: START
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c724c528bd414d80b34967b0ab01c875, type: 2}
-  m_sharedMaterial: {fileID: -3178232304885654712, guid: c724c528bd414d80b34967b0ab01c875, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5124,7 +5124,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameUI
   sceneRole: 0
-  playGame: PlatformingArea
+  playGame: PlatformingArea 2
   mainMenu: 0_UI_Chhavi
   mainMenuPanel: {fileID: 1968524929}
   pauseMenu: {fileID: 1418828247}
@@ -5132,7 +5132,7 @@ MonoBehaviour:
   hudPanel: {fileID: 1465959495}
   sourcesPanel: {fileID: 603323436}
   instructionsPanel: {fileID: 1058203124}
-  pauseButton: {fileID: 0}
+  pauseButton: {fileID: 1601985999}
   battleUI: {fileID: 0}
   gameplayControls: []
   lockCursorDuringGameplay: 0
