@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: d8c87bae804e45bda4822d87910558b8
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/TextMesh Pro/StylizedFPSUI_Lite/Shaders/TMP_SDF-Mobile_GammaBlend.shader
+  uploadId: 1052698

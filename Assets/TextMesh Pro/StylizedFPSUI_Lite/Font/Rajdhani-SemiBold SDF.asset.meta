@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c724c528bd414d80b34967b0ab01c875
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/TextMesh Pro/StylizedFPSUI_Lite/Font/Rajdhani-SemiBold SDF.asset
+  uploadId: 1052698

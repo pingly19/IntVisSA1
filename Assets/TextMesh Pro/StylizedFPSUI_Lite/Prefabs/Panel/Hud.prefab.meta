@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e994f49ea0144129bc3239da98078940
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/TextMesh Pro/StylizedFPSUI_Lite/Prefabs/Panel/Hud.prefab
+  uploadId: 1052698

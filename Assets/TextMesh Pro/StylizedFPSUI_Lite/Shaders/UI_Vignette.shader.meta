@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 77410876c13d4440be314b32d075510b
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/TextMesh Pro/StylizedFPSUI_Lite/Shaders/UI_Vignette.shader
+  uploadId: 1052698

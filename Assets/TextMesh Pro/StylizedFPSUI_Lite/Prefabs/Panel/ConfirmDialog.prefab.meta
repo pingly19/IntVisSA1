@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f14703b99e464324a1753e2d916227c4
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/TextMesh Pro/StylizedFPSUI_Lite/Prefabs/Panel/ConfirmDialog.prefab
+  uploadId: 1052698

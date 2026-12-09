@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 48ffe6d738084a24b21ba9d889edd7e1
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/TextMesh Pro/StylizedFPSUI_Lite/Third-Party Notices.txt
+  uploadId: 1052698

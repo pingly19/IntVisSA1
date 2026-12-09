@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ca832c40fef644c887dc6dbfd328da07
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/TextMesh Pro/StylizedFPSUI_Lite/Prefabs/Panel/IconPreview_Flat.prefab
+  uploadId: 1052698

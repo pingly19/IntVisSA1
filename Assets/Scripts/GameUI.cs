@@ -1,154 +1,160 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine.SceneManagement;
-        // using System.Linq;
-        // using System;
-        // using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
-
-
-
-
- public class GameUIScript : MonoBehaviour
-
+public class GameUI : MonoBehaviour
 {
-            public string playGame;
-            public string mainMenu;
-            public GameObject pauseButton;
-            public int currentSceneIndex;
-            public GameObject pauseMenu;
-            
-        //      private static readonly Dictionary<EventSystem, Component> disallowMultipleInstancesOfTypes = new Dictionary<EventSystem, Component>();
-        
-        //     [SerializeField]
-        //     private Component disallowMultipleInstancesOf; // drag EventSystem component to this field
-        
-        //     private void Awake()
-        //     {
-        //         if(transform.parent != null)
-        //         {
-        //             Debug.LogError("DontDestroyOnLoad can only be attached to GameObjects in the root of the scene hierarchy.", this);
-        //         }
-        //         else
-        //         {
-        //             DontDestroyOnLoad(gameObject);
-        //         }
+    public enum SceneRole { MainMenu, Platformer, Battle }
+    public SceneRole sceneRole;
+    public string playGame;
+    public string mainMenu;
+    public GameObject mainMenuPanel, pauseMenu, optionsMenu, hudPanel;
+    public GameObject sourcesPanel, instructionsPanel, pauseButton;
+    [Tooltip("Optional: battle UI root, separate from pause/options panels.")]
+    public CanvasGroup battleUI;
+    [Tooltip("Assign PlayerMovement and BattleTrigger components in platformer scene.")]
+    public Behaviour[] gameplayControls;
+    public bool lockCursorDuringGameplay = false;
+    private enum State { Menu, Playing, Paused, Options, Sources, Instructions }
+    private State state, previous;
+    private bool[] wasEnabled;
+    private bool controlsBlocked;
+    private bool battleInteractable, battleRaycasts;
 
-        //         if(disallowMultipleInstancesOf != null)
-        //         {
-        //             var type = disallowMultipleInstancesOf.GetType();
-        //             if(disallowMultipleInstancesOfTypes.TryGetValue(type, out var firstInstance) && firstInstance != null)
-        //             {
-        //                 Destroy(gameObject); // destroy duplicate instances
-        //             }
-        //             else
-        //             {
-        //                 disallowMultipleInstancesOfTypes[type] = disallowMultipleInstancesOf;
-        //             }
-        //         }
-        //     }
-        
-        //     // automatically assigns any other non-transform component found on the same GameObject
-        //     // to the 'Disallow Multiple Instances Of' field.
-        //     private void Reset() => disallowMultipleInstancesOf = GetComponents<Component>().Where(c => c != transform && c != this).FirstOrDefault();
-
-        //     private void OnValidate()
-        //     {
-        //         if(transform.parent != null)
-        //         {
-        //             Debug.LogError("DontDestroyOnLoad can only be attached to GameObjects in the root of the scene hierarchy.", this);
-        //         }
-        //     }
-
-    public Vector3 playerStartPos,buffer; 
-    public Quaternion playerStartRot;
-
-
-    public void OnStart() 
+    void Start()
     {
-            playerStartPos = GameSession.playerPosition;
-            playerStartRot = GameSession.playerRotation; 
+        Apply(sceneRole == SceneRole.MainMenu ? State.Menu : State.Playing);
     }
-
-
-
     void Update()
-
     {
-        currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-
-        if (Input.GetKeyDown("escape"))
+        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        switch (state)
         {
-            pauseMenu.SetActive(true);
-            Time.timeScale = 0f;
-        }              
-    }
-
-
-    public void OnStartGame(string nextScene) 
-
-    {
-        Debug.Log("Next Scene Loaded.");
-        SceneManager.LoadScene(playGame);
-        Object.DontDestroyOnLoad(this.pauseButton);
-    }
-
-    public void OptionsMenu()
-    
-    {
-        Debug.Log("Game scene is" + currentSceneIndex);
-        SceneManager.LoadScene(currentSceneIndex);
-        Time.timeScale = 1f;
-    }
-
-
-    public void PauseGame()
-
-    {
-        Debug.Log("Game Paused.");
-        Time.timeScale = 0f;
-        if (pauseMenu.activeSelf)
-        {
-            pauseMenu.SetActive(false);
+            case State.Playing: PauseGame(); break;
+            case State.Paused: ResumeGame(); break;
+            case State.Options: CloseOptions(); break;
+            case State.Sources: CloseSources(); break;
+            case State.Instructions: CloseInstructions(); break;
         }
     }
-
-
-    public void ResumeGame()
-    
+    static void Show(GameObject panel, bool visible)
     {
-        Debug.Log("Game Resumed.");
+        if (panel != null) panel.SetActive(visible);
+    }
+    void Apply(State next)
+    {
+        state = next;
+        bool playing = next == State.Playing;
+        Show(mainMenuPanel, next == State.Menu);
+        Show(pauseMenu, next == State.Paused);
+        Show(optionsMenu, next == State.Options);
+        Show(sourcesPanel, next == State.Sources);
+        Show(instructionsPanel, next == State.Instructions);
+        Show(hudPanel, playing);
+        Show(pauseButton, playing && sceneRole != SceneRole.MainMenu);
+        Time.timeScale = playing || sceneRole == SceneRole.MainMenu ? 1f : 0f;
+        bool locked = playing && sceneRole == SceneRole.Platformer && lockCursorDuringGameplay;
+        Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !locked;
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        BlockControls(!playing);
+    }
+    void BlockControls(bool block)
+    {
+        if (block == controlsBlocked) return;
+        controlsBlocked = block;
+        if (block)
+        {
+            wasEnabled = new bool[gameplayControls == null ? 0 : gameplayControls.Length];
+            for (int i = 0; i < wasEnabled.Length; i++)
+            {
+                var c = gameplayControls[i];
+                if (c == null || c == this) continue;
+                wasEnabled[i] = c.enabled;
+                c.enabled = false;
+            }
+            if (battleUI != null)
+            {
+                battleInteractable = battleUI.interactable;
+                battleRaycasts = battleUI.blocksRaycasts;
+                battleUI.interactable = false;
+                battleUI.blocksRaycasts = false;
+            }
+        }
+        else
+        {
+            for (int i = 0; wasEnabled != null && i < wasEnabled.Length; i++)
+                if (gameplayControls[i] != null && gameplayControls[i] != this)
+                    gameplayControls[i].enabled = wasEnabled[i];
+            if (battleUI != null)
+            {
+                battleUI.interactable = battleInteractable;
+                battleUI.blocksRaycasts = battleRaycasts;
+            }
+        }
+    }
+    bool CanLoad(string scene)
+    {
+        if (!string.IsNullOrWhiteSpace(scene) && Application.CanStreamedLevelBeLoaded(scene)) return true;
+        Debug.LogError("GameUI: assign a valid scene in Build Profiles: " + scene, this);
+        return false;
+    }
+    void Load(string scene, bool reset)
+    {
+        if (!CanLoad(scene)) return;
+        if (reset) ResetSession();
         Time.timeScale = 1f;
+        SceneManager.LoadScene(scene);
     }
-    
-
-    public void RestartGame()
-    
+    static void ResetSession()
     {
-       
-        Debug.Log("Game Restarted.");
-        SceneManager.LoadScene(playGame);
-        GameSession.playerPosition = playerStartPos;
-        GameSession.playerRotation = playerStartRot;
+        GameSession.returnSceneName = null;
+        GameSession.playerPosition = Vector3.zero;
+        GameSession.playerRotation = Quaternion.identity;
+        GameSession.currentEnemyId = null;
+        GameSession.currentEmailData = null;
+        GameSession.revealedEnemyIds.Clear();
+        GameSession.defeatedEnemyIds.Clear();
+        GameSession.senderInspectedEnemyIds.Clear();
+        GameSession.linkInspectedEnemyIds.Clear();
+    }
+    public void StartGame() { Load(playGame, true); }
+    public void OnStartGame(string nextScene) { StartGame(); }
+    public void PauseGame()
+    {
+        if (sceneRole != SceneRole.MainMenu && state == State.Playing && pauseMenu != null) Apply(State.Paused);
+    }
+    public void ResumeGame() { if (sceneRole != SceneRole.MainMenu) Apply(State.Playing); }
+    public void RestartGame() { Load(playGame, true); }
+    public void ReturnToMainMenu() { Load(mainMenu, true); }
+    public void MainMenu(int index) { ReturnToMainMenu(); }
+    public void OptionsMenu() { OpenOptions(); }
+    public void OpenOptions() { OpenPanel(optionsMenu, State.Options); }
+    public void CloseOptions() { if (state == State.Options) Apply(previous); }
+    public void OpenSources() { OpenPanel(sourcesPanel, State.Sources); }
+    public void CloseSources() { if (state == State.Sources) Apply(previous); }
+    public void OpenInstructions() { OpenPanel(instructionsPanel, State.Instructions); }
+    public void CloseInstructions() { if (state == State.Instructions) Apply(previous); }
+    void OpenPanel(GameObject panel, State next)
+    {
+        if (panel == null) { Debug.LogWarning("GameUI: missing panel for " + next, this); return; }
+        if (state != State.Menu && state != State.Paused && state != State.Playing) return;
+        previous = state;
+        Apply(next);
+    }
+    public void SetVolume(float value) { AudioListener.volume = Mathf.Clamp01(value); }
+    public void SetFullscreen(bool value) { Screen.fullScreen = value; }
+    public void QuitApplication()
+    {
         Time.timeScale = 1f;
-    }
-
-
-    public void MainMenu(int index)
-    
-    {
-        Debug.Log("MainMenu.");
-        SceneManager.LoadScene(mainMenu);
-    }
-
-
-    public void QuitApplication() 
-    
-    {
-        Debug.Log("The Application has quit.");
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
-
+    void OnDestroy() { Time.timeScale = 1f; }
 }
+
     

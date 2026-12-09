@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: cc0abbd62de34d58b0c10d1ec5d97383
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 431148
+  packageName: Stylized FPS UI Lite
+  packageVersion: 1.0
+  assetPath: Assets/TextMesh Pro/StylizedFPSUI_Lite/Prefabs/Sample/IconGroup.prefab
+  uploadId: 1052698
