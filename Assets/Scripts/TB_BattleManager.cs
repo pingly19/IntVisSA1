@@ -27,6 +27,15 @@ public class BattleManager : MonoBehaviour
     public GameObject disguisedForm;
     public GameObject revealedForm;
 
+    [Header("Arena Enemy Models")]
+    public GameObject mouseEnemyContainer;
+    public GameObject craneEnemyContainer;
+    public GameObject foxEnemyContainer;
+    public GameObject craneDisguisedForm;
+    public GameObject craneRevealedForm;
+    public GameObject foxDisguisedForm;
+    public GameObject foxRevealedForm;
+
     [Header("Email UI")]
     public TMP_Text senderAddressText;
     public TMP_Text senderTxt;
@@ -84,6 +93,8 @@ public class BattleManager : MonoBehaviour
         // Automatically enable tutorial mode only for the Wise Mouse encounter.
         isMouseTutorial = currentEnemyId == "wise_mouse_tutorial_01";
         isCraneEncounter = currentEnemyId == "crane_spam_01";
+
+        SetArenaEnemyModel();
 
         if (currentEmail == null)
         {
@@ -224,6 +235,51 @@ public class BattleManager : MonoBehaviour
                     "A suspicious email has arrived! Investigate it carefully.";
 
             UpdateButtons();
+        }
+    }
+
+    void SetArenaEnemyModel()
+    {
+        // Hide all enemy containers before selecting the current encounter.
+        if (mouseEnemyContainer != null)
+            mouseEnemyContainer.SetActive(false);
+
+        if (craneEnemyContainer != null)
+            craneEnemyContainer.SetActive(false);
+
+        if (foxEnemyContainer != null)
+            foxEnemyContainer.SetActive(false);
+
+        // Wise Mouse keeps the same model throughout the tutorial.
+        if (isMouseTutorial)
+        {
+            if (mouseEnemyContainer != null)
+                mouseEnemyContainer.SetActive(true);
+
+            disguisedForm = null;
+            revealedForm = null;
+        }
+        else if (isCraneEncounter)
+        {
+            if (craneEnemyContainer != null)
+                craneEnemyContainer.SetActive(true);
+
+            disguisedForm = craneDisguisedForm;
+            revealedForm = craneRevealedForm;
+        }
+        else if (currentEnemyId == "Fox")
+        {
+            if (foxEnemyContainer != null)
+                foxEnemyContainer.SetActive(true);
+
+            disguisedForm = foxDisguisedForm;
+            revealedForm = foxRevealedForm;
+        }
+        else
+        {
+            Debug.LogWarning(
+                "No arena enemy model is configured for enemy ID: " + currentEnemyId
+            );
         }
     }
 
