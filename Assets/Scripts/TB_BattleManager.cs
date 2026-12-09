@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -35,7 +34,23 @@ public class BattleManager : MonoBehaviour
     public TMP_Text bodyTxt;
     public TMP_Text linkTxt;
     public TMP_Text regardsTxt;
+
+    [Header("Wise Mouse Email UI")]
+    public TMP_Text mouseSenderTxt;
+    public TMP_Text mouseSubjectTxt;
+    public TMP_Text mouseBodyTxt;
+    public TMP_Text mouseRegardsTxt;
+
     public TMP_Text successHeadingText;
+
+   [Header("Crane Email UI")]
+    public GameObject craneEmailPanel;
+    public TMP_Text craneSenderText;
+    public TMP_Text craneSenderAddressText;
+    public TMP_Text craneSubjectText;
+    public TMP_Text craneBodyText;
+    public TMP_Text craneRegardsText;
+    public TMP_Text craneUnsubscribeText;
 
     [Header("Battle Text")]
     public TMP_Text battleMessage;
@@ -51,6 +66,7 @@ public class BattleManager : MonoBehaviour
 
     private string currentEnemyId;
     private EnemyEmailData currentEmail;
+    private bool isCraneEncounter;
 
     void Start()
     {
@@ -64,6 +80,10 @@ public class BattleManager : MonoBehaviour
                 ? "wise_mouse_tutorial_01"
                 : "test_enemy";
         }
+
+        // Automatically enable tutorial mode only for the Wise Mouse encounter.
+        isMouseTutorial = currentEnemyId == "wise_mouse_tutorial_01";
+        isCraneEncounter = currentEnemyId == "crane_spam_01";
 
         if (currentEmail == null)
         {
@@ -93,10 +113,23 @@ public class BattleManager : MonoBehaviour
             }
         }
 
-        if (!isMouseTutorial && senderAddressText != null)
+        if (!isMouseTutorial)
         {
-            senderAddressButton =
-                senderAddressText.GetComponent<Button>();
+            if (isCraneEncounter)
+            {
+                if (craneSubjectText != null)
+                    senderAddressButton =
+                        craneSubjectText.GetComponent<Button>();
+
+                if (craneUnsubscribeText != null)
+                    linkBtn =
+                        craneUnsubscribeText.GetComponent<Button>();
+            }
+            else if (senderAddressText != null)
+            {
+                senderAddressButton =
+                    senderAddressText.GetComponent<Button>();
+            }
         }
 
         // Connect gameplay buttons.
@@ -147,12 +180,20 @@ public class BattleManager : MonoBehaviour
 
         UpdateEnemyForm();
 
-        if (senderAddressText != null)
-            senderAddressText.color =
+        TMP_Text senderClueText = isCraneEncounter
+            ? craneSubjectText
+            : senderAddressText;
+
+        TMP_Text linkClueText = isCraneEncounter
+            ? craneUnsubscribeText
+            : linkTxt;
+
+        if (senderClueText != null)
+            senderClueText.color =
                 senderInspected ? Color.red : Color.white;
 
-        if (linkTxt != null)
-            linkTxt.color =
+        if (linkClueText != null)
+            linkClueText.color =
                 linkInspected ? Color.red : Color.white;
 
         if (successPanel != null)
@@ -174,6 +215,9 @@ public class BattleManager : MonoBehaviour
 
             if (emailPanel != null)
                 emailPanel.SetActive(false);
+
+            if (craneEmailPanel != null)
+                craneEmailPanel.SetActive(false);
 
             if (battleMessage != null)
                 battleMessage.text =
@@ -204,7 +248,10 @@ public class BattleManager : MonoBehaviour
             inspectBtn.interactable = false;
 
         if (reportBtn != null)
+        {
             reportBtn.interactable = false;
+            reportBtn.gameObject.SetActive(false);
+        }
 
         if (runBtn != null)
             runBtn.interactable = true;
@@ -287,30 +334,100 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        if (senderTxt != null)
+        if (isMouseTutorial)
         {
-            string name = currentEmail.senderName;
+            if (mouseSenderTxt != null)
+            {
+                string name = currentEmail.senderName;
 
-            if (name.StartsWith("From: "))
-                senderTxt.text = name;
-            else
-                senderTxt.text = "From: " + name;
+                if (name.StartsWith("From: "))
+                    mouseSenderTxt.text = name;
+                else
+                    mouseSenderTxt.text = "From: " + name;
+            }
+
+            if (mouseSenderAddressButton != null)
+            {
+                TMP_Text addressText =
+                    mouseSenderAddressButton.GetComponent<TMP_Text>();
+
+                if (addressText != null)
+                    addressText.text = currentEmail.senderAddress;
+            }
+
+            if (mouseSubjectTxt != null)
+                mouseSubjectTxt.text = currentEmail.subject;
+
+            if (mouseBodyTxt != null)
+                mouseBodyTxt.text = currentEmail.body;
+
+            if (mouseTestButton != null)
+            {
+                TMP_Text linkText =
+                    mouseTestButton.GetComponent<TMP_Text>();
+
+                if (linkText != null)
+                    linkText.text = currentEmail.linkText;
+            }
+
+            if (mouseRegardsTxt != null)
+                mouseRegardsTxt.text = currentEmail.regards;
         }
+        else if (isCraneEncounter)
+        {
+            if (craneSenderText != null)
+            {
+                string name = currentEmail.senderName;
 
-        if (senderAddressText != null)
-            senderAddressText.text = currentEmail.senderAddress;
+                craneSenderText.text = name.StartsWith("From: ")
+                    ? name
+                    : "From: " + name;
+            }
 
-        if (subjectTxt != null)
-            subjectTxt.text = currentEmail.subject;
+            if (craneSenderAddressText != null)
+                craneSenderAddressText.text = currentEmail.senderAddress;
 
-        if (bodyTxt != null)
-            bodyTxt.text = currentEmail.body;
+            // Crane uses the sender-address UI object to display the subject.
+            if (craneSubjectText != null)
+                craneSubjectText.text = currentEmail.subject;
 
-        if (linkTxt != null)
-            linkTxt.text = currentEmail.linkText;
+            if (craneBodyText != null)
+                craneBodyText.text = currentEmail.body;
 
-        if (regardsTxt != null)
-            regardsTxt.text = currentEmail.regards;
+            // Crane uses the link UI object for its unsubscribe option.
+            if (craneUnsubscribeText != null)
+                craneUnsubscribeText.text = currentEmail.linkText;
+
+            if (craneRegardsText != null)
+                craneRegardsText.text = currentEmail.regards;
+        }
+        else
+        {
+            if (senderTxt != null)
+            {
+                string name = currentEmail.senderName;
+
+                if (name.StartsWith("From: "))
+                    senderTxt.text = name;
+                else
+                    senderTxt.text = "From: " + name;
+            }
+
+            if (senderAddressText != null)
+                senderAddressText.text = currentEmail.senderAddress;
+
+            if (subjectTxt != null)
+                subjectTxt.text = currentEmail.subject;
+
+            if (bodyTxt != null)
+                bodyTxt.text = currentEmail.body;
+
+            if (linkTxt != null)
+                linkTxt.text = currentEmail.linkText;
+
+            if (regardsTxt != null)
+                regardsTxt.text = currentEmail.regards;
+        }
     }
 
     void Inspect()
@@ -343,14 +460,18 @@ public class BattleManager : MonoBehaviour
 
         GameSession.InspectSender(currentEnemyId);
 
-        if (senderAddressText != null)
-            senderAddressText.color = Color.red;
+        TMP_Text inspectedText = isCraneEncounter
+            ? craneSubjectText
+            : senderAddressText;
+
+        if (inspectedText != null)
+            inspectedText.color = Color.red;
 
         RevealEnemy();
 
-        battleMessage.text =
-            "SUSPICIOUS SENDER! This email address may not belong " +
-            "to the organisation it claims to represent.";
+        battleMessage.text = isCraneEncounter
+            ? "SUSPICIOUS SUBJECT! This promotional subject uses exaggerated claims to grab your attention."
+            : "SUSPICIOUS SENDER! This email address may not belong to the organisation it claims to represent.";
 
         UpdateButtons();
         CheckInvestigation();
@@ -399,13 +520,18 @@ public class BattleManager : MonoBehaviour
 
         GameSession.InspectLink(currentEnemyId);
 
-        if (linkTxt != null)
-            linkTxt.color = Color.red;
+        TMP_Text inspectedText = isCraneEncounter
+            ? craneUnsubscribeText
+            : linkTxt;
+
+        if (inspectedText != null)
+            inspectedText.color = Color.red;
 
         RevealEnemy();
 
-        battleMessage.text =
-            "SUSPICIOUS LINK! This link may lead to a fraudulent website.";
+        battleMessage.text = isCraneEncounter
+            ? "UNSUBSCRIBE OPTION FOUND! You've located the option to stop receiving these promotional emails."
+            : "SUSPICIOUS LINK! This link may lead to a fraudulent website.";
 
         UpdateButtons();
         CheckInvestigation();
@@ -482,6 +608,9 @@ public class BattleManager : MonoBehaviour
             if (emailPanel != null)
                 emailPanel.SetActive(false);
 
+            if (craneEmailPanel != null)
+                craneEmailPanel.SetActive(false);
+
             if (successPanel != null)
                 successPanel.SetActive(true);
 
@@ -513,8 +642,13 @@ public class BattleManager : MonoBehaviour
             inspectBtn.interactable = !battleOver;
 
         if (reportBtn != null)
-            reportBtn.interactable =
+        {
+            bool canReport =
                 !battleOver && senderInspected && linkInspected;
+
+            reportBtn.gameObject.SetActive(canReport);
+            reportBtn.interactable = canReport;
+        }
 
         if (runBtn != null)
             runBtn.interactable = !battleOver;
@@ -558,8 +692,19 @@ public class BattleManager : MonoBehaviour
             if (wiseMouseEmailPanel != null)
                 wiseMouseEmailPanel.SetActive(true);
         }
+        else if (isCraneEncounter)
+        {
+            if (emailPanel != null)
+                emailPanel.SetActive(false);
+
+            if (craneEmailPanel != null)
+                craneEmailPanel.SetActive(true);
+        }
         else
         {
+            if (craneEmailPanel != null)
+                craneEmailPanel.SetActive(false);
+
             if (emailPanel != null)
                 emailPanel.SetActive(true);
         }
@@ -571,6 +716,11 @@ public class BattleManager : MonoBehaviour
         {
             if (wiseMouseEmailPanel != null)
                 wiseMouseEmailPanel.SetActive(false);
+        }
+        else if (isCraneEncounter)
+        {
+            if (craneEmailPanel != null)
+                craneEmailPanel.SetActive(false);
         }
         else
         {
