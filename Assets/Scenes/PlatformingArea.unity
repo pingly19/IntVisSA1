@@ -28746,24 +28746,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleTrigger
   battleSceneName: TB Arena - MouseTutorialTest
-  enemyId: wise_mouse_tutorial
+  enemyId: wise_mouse_tutorial_01
   emailData:
-    senderName: 'From: The Wise Mouse '
-    senderAddress: 'thewisemouse@omnipresent.com '
-    subject: 'A Note from Wise Mouse '
-    body: "Welcome to the inbox!\r\n\r\nYou see, not every message that finds its
-      way here deserves your attention. Some are genuine, some pretend to be something
-      they're not, and others are simply unwanted clutter.\r\nLearning to tell them
-      apart is an important skill.\r\nTake a moment to look around. Read the sender's
-      address, pay attention to the subject, and think carefully before trusting
-      any links. \r\nRemember, things aren't always what they seem!\r\n"
+    senderName: The Wise Mouse
+    senderAddress: thewisemouse@omnipresent.com (Hover over me and click!)
+    subject: 'How to inspect an email '
+    body: 'Hey there, little investigator!
+
+
+
+      Before you report an email, you
+      need to know how to inspect it properly.
+
+      Move your cursor around the
+      email and pay close attention. Some suspicious elements will change colour
+      when you hover over them. Click on these elements to investigate them and uncover
+      what''s hiding beneath the surface.
+
+      Here''s an example:
+
+
+
+      Once
+      you''ve investigated everything suspicious, the REPORT button will become available.
+
+      Remember,
+      you haven''t dealt with an email until you''ve actually reported it!
+
+'
     linkText: Hover over me and click!
     regards: 'Good luck,
 
       Wise Mouse
 
 '
-    educationalExplanation: meow
+    educationalExplanation: Good Luck on your sorting journey, the path is difficult.
     threatName: Tutorial
     successHeading: TutorialOver
   disguisedForm: {fileID: 183491412}
@@ -29919,8 +29936,8 @@ Transform:
   m_GameObject: {fileID: 1107501837}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -26.94, y: 1.996, z: -7.56}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -26.94, y: 1.491, z: -7.56}
+  m_LocalScale: {x: 1, y: 0.45341, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

@@ -17,6 +17,8 @@ public class BattleManager : MonoBehaviour
     public Button nextDialogueBtn;
     public GameObject wiseMouseEmailPanel;
     public Button wiseMouseCloseBtn;
+    public Button mouseSenderAddressButton;
+    public Button mouseTestButton;
 
     [Header("Panels")]
     public GameObject emailPanel;
@@ -55,37 +57,103 @@ public class BattleManager : MonoBehaviour
         currentEnemyId = GameSession.currentEnemyId;
         currentEmail = GameSession.currentEmailData;
 
-        senderAddressButton = senderAddressText.GetComponent<Button>();
+        // Allow the battle scene to be tested directly.
+        if (string.IsNullOrEmpty(currentEnemyId))
+        {
+            currentEnemyId = isMouseTutorial
+                ? "wise_mouse_tutorial_01"
+                : "test_enemy";
+        }
+
+        if (currentEmail == null)
+        {
+            currentEmail = new EnemyEmailData();
+
+            if (isMouseTutorial)
+            {
+                currentEmail.senderName = "The Wise Mouse";
+                currentEmail.senderAddress =
+                    "thewisemouse@omnipresent.com (Hover over me and click!)";
+                currentEmail.subject = "How to inspect an email";
+                currentEmail.body =
+                    "Hey there, little investigator!\n\n" +
+                    "Before you report an email, you need to know how to inspect it properly.\n" +
+                    "Move your cursor around the email and pay close attention. " +
+                    "Some suspicious elements will change colour when you hover over them. " +
+                    "Click on these elements to investigate them and uncover what's hiding beneath the surface.\n\n" +
+                    "Here's an example:";
+                currentEmail.linkText = "Hover over me and click!";
+                currentEmail.regards =
+                    "Good luck,\nWise Mouse\n\n" +
+                    "Once you've investigated everything suspicious, the REPORT button will become available.\n" +
+                    "Remember, you haven't dealt with an email until you've actually reported it!";
+                currentEmail.successHeading = "Tutorial";
+                currentEmail.educationalExplanation =
+                    "Good luck on your sorting journey, the path is difficult.";
+            }
+        }
+
+        if (!isMouseTutorial && senderAddressText != null)
+        {
+            senderAddressButton =
+                senderAddressText.GetComponent<Button>();
+        }
 
         // Connect gameplay buttons.
-        inspectBtn.onClick.AddListener(Inspect);
-        reportBtn.onClick.AddListener(Report);
-        runBtn.onClick.AddListener(Run);
-        linkBtn.onClick.AddListener(InspectLink);
+        if (inspectBtn != null)
+            inspectBtn.onClick.AddListener(Inspect);
 
-        // Connect tutorial dialogue button.
+        if (reportBtn != null)
+            reportBtn.onClick.AddListener(Report);
+
+        if (runBtn != null)
+            runBtn.onClick.AddListener(Run);
+
+        if (!isMouseTutorial && linkBtn != null)
+            linkBtn.onClick.AddListener(InspectLink);
+
+        // Connect tutorial buttons.
         if (nextDialogueBtn != null)
             nextDialogueBtn.onClick.AddListener(AdvanceMouseIntro);
 
+        if (wiseMouseCloseBtn != null)
+            wiseMouseCloseBtn.onClick.AddListener(CloseEmail);
+
+        if (mouseSenderAddressButton != null)
+            mouseSenderAddressButton.onClick.AddListener(InspectMouseSender);
+
+        if (mouseTestButton != null)
+            mouseTestButton.onClick.AddListener(InspectMouseLink);
+
         if (senderAddressButton != null)
             senderAddressButton.onClick.AddListener(InspectSenderAddress);
-        else
+        else if (!isMouseTutorial)
             Debug.LogError("Sender address needs a Button component.");
 
         // Restore previously discovered clues.
-        senderInspected =
-            GameSession.IsSenderInspected(currentEnemyId);
+        if (isMouseTutorial)
+        {
+            senderInspected = false;
+            linkInspected = false;
+        }
+        else
+        {
+            senderInspected =
+                GameSession.IsSenderInspected(currentEnemyId);
 
-        linkInspected =
-            GameSession.IsLinkInspected(currentEnemyId);
+            linkInspected =
+                GameSession.IsLinkInspected(currentEnemyId);
+        }
 
         UpdateEnemyForm();
 
-        senderAddressText.color =
-            senderInspected ? Color.red : Color.white;
+        if (senderAddressText != null)
+            senderAddressText.color =
+                senderInspected ? Color.red : Color.white;
 
-        linkTxt.color =
-            linkInspected ? Color.red : Color.white;
+        if (linkTxt != null)
+            linkTxt.color =
+                linkInspected ? Color.red : Color.white;
 
         if (successPanel != null)
             successPanel.SetActive(false);
@@ -107,8 +175,9 @@ public class BattleManager : MonoBehaviour
             if (emailPanel != null)
                 emailPanel.SetActive(false);
 
-            battleMessage.text =
-                "A suspicious email has arrived! Investigate it carefully.";
+            if (battleMessage != null)
+                battleMessage.text =
+                    "A suspicious email has arrived! Investigate it carefully.";
 
             UpdateButtons();
         }
@@ -122,7 +191,6 @@ public class BattleManager : MonoBehaviour
     {
         mouseIntroStep = 0;
 
-        // Neither email panel is shown during the introduction.
         if (emailPanel != null)
             emailPanel.SetActive(false);
 
@@ -132,20 +200,46 @@ public class BattleManager : MonoBehaviour
         if (nextDialogueBtn != null)
             nextDialogueBtn.gameObject.SetActive(true);
 
-        inspectBtn.interactable = false;
-        reportBtn.interactable = false;
-        runBtn.interactable = true;
-        linkBtn.interactable = false;
+        if (inspectBtn != null)
+            inspectBtn.interactable = false;
 
-        if (senderAddressButton != null)
-            senderAddressButton.interactable = false;
+        if (reportBtn != null)
+            reportBtn.interactable = false;
 
-        battleMessage.text =
-            "Welcome to the inbox! You might be wondering why " +
-            "everything around here is made of paper. Well, every " +
-            "message that enters this inbox takes shape. Some are " +
-            "carefully folded, some are disguised, and some are " +
-            "nothing but unwanted clutter.";
+        if (runBtn != null)
+            runBtn.interactable = true;
+
+        if (mouseSenderAddressButton != null)
+        {
+            mouseSenderAddressButton.interactable = false;
+
+            TMP_Text text =
+                mouseSenderAddressButton.GetComponent<TMP_Text>();
+
+            if (text != null)
+                text.color = Color.white;
+        }
+
+        if (mouseTestButton != null)
+        {
+            mouseTestButton.interactable = false;
+
+            TMP_Text text =
+                mouseTestButton.GetComponent<TMP_Text>();
+
+            if (text != null)
+                text.color = Color.white;
+        }
+
+        if (battleMessage != null)
+        {
+            battleMessage.text =
+                "Welcome to the inbox! You might be wondering why " +
+                "everything around here is made of paper. Well, every " +
+                "message that enters this inbox takes shape. Some are " +
+                "carefully folded, some are disguised, and some are " +
+                "nothing but unwanted clutter.";
+        }
     }
 
     void AdvanceMouseIntro()
@@ -173,8 +267,11 @@ public class BattleManager : MonoBehaviour
             if (nextDialogueBtn != null)
                 nextDialogueBtn.gameObject.SetActive(false);
 
-            inspectBtn.interactable = true;
-            runBtn.interactable = true;
+            if (inspectBtn != null)
+                inspectBtn.interactable = true;
+
+            if (runBtn != null)
+                runBtn.interactable = true;
         }
     }
 
@@ -186,23 +283,40 @@ public class BattleManager : MonoBehaviour
     {
         if (currentEmail == null)
         {
-            Debug.LogError(
-                "No enemy email data was received! Check the BattleTrigger email data."
-            );
+            Debug.LogError("Email data could not be loaded.");
             return;
         }
 
-        senderTxt.text = "From: " + currentEmail.senderName;
-        senderAddressText.text = currentEmail.senderAddress;
-        subjectTxt.text = currentEmail.subject;
-        bodyTxt.text = currentEmail.body;
-        linkTxt.text = currentEmail.linkText;
-        regardsTxt.text = currentEmail.regards;
+        if (senderTxt != null)
+        {
+            string name = currentEmail.senderName;
+
+            if (name.StartsWith("From: "))
+                senderTxt.text = name;
+            else
+                senderTxt.text = "From: " + name;
+        }
+
+        if (senderAddressText != null)
+            senderAddressText.text = currentEmail.senderAddress;
+
+        if (subjectTxt != null)
+            subjectTxt.text = currentEmail.subject;
+
+        if (bodyTxt != null)
+            bodyTxt.text = currentEmail.body;
+
+        if (linkTxt != null)
+            linkTxt.text = currentEmail.linkText;
+
+        if (regardsTxt != null)
+            regardsTxt.text = currentEmail.regards;
     }
 
     void Inspect()
     {
-        if (battleOver) return;
+        if (battleOver)
+            return;
 
         OpenEmail();
 
@@ -212,6 +326,8 @@ public class BattleManager : MonoBehaviour
                 "Take your time and examine the email carefully. " +
                 "Pay attention to the sender and the link.";
         }
+
+        UpdateButtons();
     }
 
     // -------------------------
@@ -220,13 +336,15 @@ public class BattleManager : MonoBehaviour
 
     void InspectSenderAddress()
     {
-        if (senderInspected || battleOver) return;
+        if (isMouseTutorial || senderInspected || battleOver)
+            return;
 
         senderInspected = true;
 
         GameSession.InspectSender(currentEnemyId);
 
-        senderAddressText.color = Color.red;
+        if (senderAddressText != null)
+            senderAddressText.color = Color.red;
 
         RevealEnemy();
 
@@ -238,15 +356,51 @@ public class BattleManager : MonoBehaviour
         CheckInvestigation();
     }
 
+    void InspectMouseSender()
+    {
+        if (!isMouseTutorial || senderInspected || battleOver)
+            return;
+
+        senderInspected = true;
+
+        TMP_Text text =
+            mouseSenderAddressButton.GetComponent<TMP_Text>();
+
+        if (text != null)
+            text.color = Color.red;
+
+        CheckInvestigation();
+        UpdateButtons();
+    }
+
+    void InspectMouseLink()
+    {
+        if (!isMouseTutorial || linkInspected || battleOver)
+            return;
+
+        linkInspected = true;
+
+        TMP_Text text =
+            mouseTestButton.GetComponent<TMP_Text>();
+
+        if (text != null)
+            text.color = Color.red;
+
+        CheckInvestigation();
+        UpdateButtons();
+    }
+
     public void InspectLink()
     {
-        if (linkInspected || battleOver) return;
+        if (isMouseTutorial || linkInspected || battleOver)
+            return;
 
         linkInspected = true;
 
         GameSession.InspectLink(currentEnemyId);
 
-        linkTxt.color = Color.red;
+        if (linkTxt != null)
+            linkTxt.color = Color.red;
 
         RevealEnemy();
 
@@ -279,9 +433,21 @@ public class BattleManager : MonoBehaviour
     {
         if (senderInspected && linkInspected)
         {
-            battleMessage.text =
-                "BOTH CLUES DISCOVERED! You identified the suspicious " +
-                "sender and fraudulent link. You can now REPORT the email!";
+            if (isMouseTutorial)
+            {
+                battleMessage.text =
+                    "NICE! You've identified both suspicious elements! " +
+                    "Now let's report this email.";
+
+                // Keep the Wise Mouse email open.
+                // It closes when Report is pressed.
+            }
+            else
+            {
+                battleMessage.text =
+                    "BOTH CLUES DISCOVERED! You identified the suspicious " +
+                    "sender and fraudulent link. You can now REPORT the email!";
+            }
         }
     }
 
@@ -291,7 +457,8 @@ public class BattleManager : MonoBehaviour
 
     void Report()
     {
-        if (battleOver) return;
+        if (battleOver)
+            return;
 
         if (senderInspected && linkInspected)
         {
@@ -309,13 +476,16 @@ public class BattleManager : MonoBehaviour
                         currentEmail.educationalExplanation;
             }
 
+            if (wiseMouseEmailPanel != null)
+                wiseMouseEmailPanel.SetActive(false);
+
+            if (emailPanel != null)
+                emailPanel.SetActive(false);
+
             if (successPanel != null)
                 successPanel.SetActive(true);
 
             UpdateButtons();
-
-            if (emailPanel != null)
-                emailPanel.SetActive(false);
         }
         else
         {
@@ -331,44 +501,102 @@ public class BattleManager : MonoBehaviour
 
     void Run()
     {
-        if (battleOver) return;
+        if (battleOver)
+            return;
 
-        SceneManager.LoadScene(GameSession.returnSceneName);
+        ReturnToExploration();
     }
 
     void UpdateButtons()
     {
-        inspectBtn.interactable = !battleOver;
+        if (inspectBtn != null)
+            inspectBtn.interactable = !battleOver;
 
-        reportBtn.interactable =
-            !battleOver && senderInspected && linkInspected;
+        if (reportBtn != null)
+            reportBtn.interactable =
+                !battleOver && senderInspected && linkInspected;
 
-        runBtn.interactable = !battleOver;
+        if (runBtn != null)
+            runBtn.interactable = !battleOver;
 
-        linkBtn.interactable =
-            !battleOver && !linkInspected;
-
-        if (senderAddressButton != null)
+        if (isMouseTutorial)
         {
-            senderAddressButton.interactable =
-                !battleOver && !senderInspected;
+            bool emailIsOpen =
+                wiseMouseEmailPanel != null &&
+                wiseMouseEmailPanel.activeSelf;
+
+            if (mouseSenderAddressButton != null)
+                mouseSenderAddressButton.interactable =
+                    emailIsOpen && !battleOver && !senderInspected;
+
+            if (mouseTestButton != null)
+                mouseTestButton.interactable =
+                    emailIsOpen && !battleOver && !linkInspected;
+
+            if (senderAddressButton != null)
+                senderAddressButton.interactable = false;
+        }
+        else
+        {
+            if (linkBtn != null)
+                linkBtn.interactable =
+                    !battleOver && !linkInspected;
+
+            if (senderAddressButton != null)
+                senderAddressButton.interactable =
+                    !battleOver && !senderInspected;
         }
     }
 
     public void OpenEmail()
     {
-        if (emailPanel != null)
-            emailPanel.SetActive(true);
+        if (isMouseTutorial)
+        {
+            if (emailPanel != null)
+                emailPanel.SetActive(false);
+
+            if (wiseMouseEmailPanel != null)
+                wiseMouseEmailPanel.SetActive(true);
+        }
+        else
+        {
+            if (emailPanel != null)
+                emailPanel.SetActive(true);
+        }
     }
 
     public void CloseEmail()
     {
-        if (emailPanel != null)
-            emailPanel.SetActive(false);
+        if (isMouseTutorial)
+        {
+            if (wiseMouseEmailPanel != null)
+                wiseMouseEmailPanel.SetActive(false);
+        }
+        else
+        {
+            if (emailPanel != null)
+                emailPanel.SetActive(false);
+        }
+
+        UpdateButtons();
     }
 
+    // The success panel's Continue button calls this.
     public void ContinueAfterReport()
     {
+        ReturnToExploration();
+    }
+
+    void ReturnToExploration()
+    {
+        if (string.IsNullOrEmpty(GameSession.returnSceneName))
+        {
+            Debug.LogError(
+                "Return scene is missing. Enter the battle through a BattleTrigger."
+            );
+            return;
+        }
+
         SceneManager.LoadScene(GameSession.returnSceneName);
     }
 }

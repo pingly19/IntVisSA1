@@ -1588,12 +1588,27 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Welcome to the inbox!\n\nYou see, not every message that finds its way
-    here deserves your attention. Some are genuine, some pretend to be something
-    they're not, and others are simply unwanted clutter.\nLearning to tell them apart
-    is an important skill.\nTake a moment to look around. Read the sender's address,
-    pay attention to the subject, and think carefully before trusting any links.
-    \nRemember, things aren't always what they seem!\n"
+  m_text: 'Hey there, little investigator!
+
+
+    Before you report an email, you
+    need to know how to inspect it properly.
+
+    Move your cursor around the email
+    and pay close attention. Some suspicious elements will change colour when you
+    hover over them. Click on these elements to investigate them and uncover what''s
+    hiding beneath the surface.
+
+
+    Here''s an example:
+
+
+
+    Once you''ve investigated
+    everything suspicious, the REPORT button will become available.
+
+    Remember,
+    you haven''t dealt with an email until you''ve actually reported it!'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3477,8 +3492,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -183.1, y: 178.3}
-  m_SizeDelta: {x: 314.99, y: 23.1}
+  m_AnchoredPosition: {x: -91.8, y: 178.3}
+  m_SizeDelta: {x: 559.8, y: 23.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &813254198
 MonoBehaviour:
@@ -3500,7 +3515,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: thewisemouse@omnipresent.com
+  m_text: thewisemouse@omnipresent.com (Hover over me and click!)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3604,8 +3619,8 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1, g: 0.699379, b: 0.10849059, a: 1}
     m_PressedColor: {r: 0.9433962, g: 0.5763267, b: 0.11124954, a: 1}
-    m_SelectedColor: {r: 1, g: 0.8836636, b: 0, a: 1}
-    m_DisabledColor: {r: 1, g: 0, b: 0, a: 1}
+    m_SelectedColor: {r: 1, g: 0, b: 0.100961685, a: 1}
+    m_DisabledColor: {r: 1, g: 0, b: 0.10196079, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -4124,8 +4139,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 40.7, y: -6.8}
-  m_SizeDelta: {x: 142.6, y: 22.9}
+  m_AnchoredPosition: {x: -217.8, y: -32.7}
+  m_SizeDelta: {x: 224.2, y: 22.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1016961224
 MonoBehaviour:
@@ -4151,8 +4166,8 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.7058824, b: 0, a: 1}
     m_PressedColor: {r: 1, g: 0.47058824, b: 0, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.7058824, b: 0, a: 1}
-    m_DisabledColor: {r: 1, g: 0, b: 0, a: 0.5019608}
+    m_SelectedColor: {r: 0.9607843, g: 0, b: 0.06255961, a: 1}
+    m_DisabledColor: {r: 0.9607844, g: 0, b: 0.0627451, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -4170,19 +4185,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1016961225}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1233134923}
-        m_TargetAssemblyTypeName: BattleManager, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1016961225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5297,11 +5300,13 @@ MonoBehaviour:
   inspectBtn: {fileID: 1225788183}
   reportBtn: {fileID: 1642253779}
   runBtn: {fileID: 214815007}
-  linkBtn: {fileID: 795396841}
+  linkBtn: {fileID: 1016961224}
   isMouseTutorial: 1
   nextDialogueBtn: {fileID: 1176278247}
   wiseMouseEmailPanel: {fileID: 1922987993}
   wiseMouseCloseBtn: {fileID: 179977651}
+  mouseSenderAddressButton: {fileID: 813254200}
+  mouseTestButton: {fileID: 1016961224}
   emailPanel: {fileID: 2138189285}
   successPanel: {fileID: 1521875227}
   disguisedForm: {fileID: 1093328783}
@@ -6117,7 +6122,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 179, y: -58}
+  m_AnchoredPosition: {x: 179, y: -103}
   m_SizeDelta: {x: 220.663, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1502727632
@@ -6141,7 +6146,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 'Good luck,
-
 
     Wise Mouse'
   m_isRightToLeft: 0
@@ -7301,10 +7305,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'A Note from Wise Mouse
-
-
-'
+  m_text: How to inspect an email
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8236,7 +8237,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1922987994
 RectTransform:
   m_ObjectHideFlags: 0
