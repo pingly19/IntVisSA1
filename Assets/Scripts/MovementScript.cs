@@ -4,29 +4,50 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Movement")]
     public float moveSpeed = 5f;
     public float jumpForce = 7f;
 
+    [Header("Jump Settings")]
+    public float coyoteTime = 0.15f;
+    public float jumpBufferTime = 0.12f;
+
+    [Header("Visual")]
+    public Transform playerVisual;
+
     private Rigidbody rigidBody;
     private CapsuleCollider capsule;
-    private bool jumpPressed;
+
+    private float coyoteTimeCounter;
+    private float jumpBufferCounter;
+
+    private Quaternion originalVisualRotation;
 
     void Start()
     {
         rigidBody = GetComponent<Rigidbody>();
         capsule = GetComponent<CapsuleCollider>();
+
+        if (playerVisual != null)
+            originalVisualRotation = playerVisual.localRotation;
     }
 
     void Update()
     {
+        if (Keyboard.current == null)
+            return;
+
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            jumpPressed = true;
-        }
+            jumpBufferCounter = jumpBufferTime;
+        else
+            jumpBufferCounter -= Time.deltaTime;
     }
 
     void FixedUpdate()
     {
+        if (Keyboard.current == null)
+            return;
+
         float horizontal = 0f;
 
         if (Keyboard.current.aKey.isPressed ||
@@ -43,14 +64,25 @@ public class PlayerMovement : MonoBehaviour
             0f
         );
 
-        if (jumpPressed)
+        if (horizontal != 0f && playerVisual != null)
         {
-            if (IsGrounded())
-            {
-                rigidBody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-            }
+            if (horizontal < 0f)
+                playerVisual.localRotation = originalVisualRotation * Quaternion.Euler(0f, 180f, 0f);
+            else
+                playerVisual.localRotation = originalVisualRotation;
+        }
 
-            jumpPressed = false;
+        if (IsGrounded())
+            coyoteTimeCounter = coyoteTime;
+        else
+            coyoteTimeCounter -= Time.fixedDeltaTime;
+
+        if (jumpBufferCounter > 0f && coyoteTimeCounter > 0f)
+        {
+            rigidBody.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+
+            jumpBufferCounter = 0f;
+            coyoteTimeCounter = 0f;
         }
     }
 
