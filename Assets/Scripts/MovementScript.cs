@@ -23,6 +23,9 @@ public class PlayerMovement : MonoBehaviour
 
     private Quaternion originalVisualRotation;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip squeakSound;
+
     void Start()
     {
         rigidBody = GetComponent<Rigidbody>();
@@ -41,6 +44,12 @@ public class PlayerMovement : MonoBehaviour
             jumpBufferCounter = jumpBufferTime;
         else
             jumpBufferCounter -= Time.deltaTime;
+
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                if (audioSource != null && squeakSound != null && !audioSource.isPlaying)
+                audioSource.PlayOneShot(squeakSound);
+            }
     }
 
     void FixedUpdate()

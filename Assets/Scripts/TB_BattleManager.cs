@@ -77,11 +77,19 @@ public class BattleManager : MonoBehaviour
     private EnemyEmailData currentEmail;
     private bool isCraneEncounter;
 
+    //Audio Elements
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip revealSound;
+    private bool wasRevealed = false;
+
+    [SerializeField] private AudioSource mouseAudio;
+    [SerializeField] private AudioClip squeakSound;    
+
     void Start()
     {
         currentEnemyId = GameSession.currentEnemyId;
         currentEmail = GameSession.currentEmailData;
-
+        audioSource.PlayOneShot(squeakSound);
         // Allow the battle scene to be tested directly.
         if (string.IsNullOrEmpty(currentEnemyId))
         {
@@ -609,6 +617,12 @@ public class BattleManager : MonoBehaviour
 
         if (revealedForm != null)
             revealedForm.SetActive(isRevealed);
+
+            // Play sound only when the enemy changes from hidden to revealed
+        if (isRevealed && !wasRevealed && audioSource != null && revealSound != null)
+            audioSource.PlayOneShot(revealSound);
+
+        wasRevealed = isRevealed;
     }
 
     void CheckInvestigation()

@@ -20,6 +20,8 @@ public class BattleTrigger : MonoBehaviour
      [Header("Enemy Forms")]
     public GameObject disguisedForm;
     public GameObject revealedForm;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip squeakSound;
 
     void Start()
     {
@@ -44,6 +46,8 @@ public class BattleTrigger : MonoBehaviour
         {
             if (Keyboard.current.eKey.wasPressedThisFrame)
             {
+                if (audioSource != null && squeakSound != null && !audioSource.isPlaying)
+                audioSource.PlayOneShot(squeakSound);
                 EnterBattle();
             }
         }
