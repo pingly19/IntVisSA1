@@ -13660,6 +13660,7 @@ MonoBehaviour:
   badEndingEnemy: {fileID: 1089170824}
   goodEndingPanel: {fileID: 387331332}
   badEndingPanel: {fileID: 2129761418}
+  gameUI: {fileID: 246465981}
 --- !u!135 &222308405
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -16149,6 +16150,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2774220344278030320, guid: b9afc0525695b55499c57756b38e953f, type: 3}
   m_PrefabInstance: {fileID: 1361098646}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &246465981 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 1125598242}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78a6badfb17e8b244b4d18d6c3d24a88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameUIScript
 --- !u!4 &247378572 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 813b97b6353131146b576f05fd6061f9, type: 3}
@@ -29788,8 +29800,6 @@ MonoBehaviour:
     successHeading: SPAM EMAIL IDENTIFIED!
   disguisedForm: {fileID: 1617992662}
   revealedForm: {fileID: 1311324324}
-  audioSource: {fileID: 0}
-  squeakSound: {fileID: 0}
 --- !u!135 &460397855
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -68693,8 +68703,6 @@ MonoBehaviour:
     successHeading: Report Successful!
   disguisedForm: {fileID: 1382363430}
   revealedForm: {fileID: 312949732}
-  audioSource: {fileID: 0}
-  squeakSound: {fileID: 0}
 --- !u!135 &1054212201
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -72854,6 +72862,10 @@ PrefabInstance:
     - target: {fileID: 1286127232215205659, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 246465981}
+    - target: {fileID: 1286127232215205659, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ReturnToMainMenu
       objectReference: {fileID: 0}
     - target: {fileID: 1690980026564830442, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_UiScaleMode
@@ -72910,6 +72922,10 @@ PrefabInstance:
     - target: {fileID: 2120460887996478071, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 246465981}
+    - target: {fileID: 2120460887996478071, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartGame
       objectReference: {fileID: 0}
     - target: {fileID: 2675590751855206774, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -72922,6 +72938,10 @@ PrefabInstance:
     - target: {fileID: 2772673373943123943, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 246465981}
+    - target: {fileID: 2772673373943123943, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ReturnToMainMenu
       objectReference: {fileID: 0}
     - target: {fileID: 3106958568671004154, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_Pivot.x
@@ -73174,6 +73194,10 @@ PrefabInstance:
     - target: {fileID: 7396702719747786071, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 246465981}
+    - target: {fileID: 7396702719747786071, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartGame
       objectReference: {fileID: 0}
     - target: {fileID: 7806227208047956012, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_fontSize
@@ -73195,6 +73219,14 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: winMenu
+      value: 
+      objectReference: {fileID: 387331332}
+    - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: loseMenu
+      value: 
+      objectReference: {fileID: 2129761418}
     - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: playGame
       value: PlatformingArea 2 - Mili
@@ -90450,6 +90482,8 @@ MonoBehaviour:
   sourcesPanel: {fileID: 0}
   instructionsPanel: {fileID: 0}
   pauseButton: {fileID: 1125598243}
+  winMenu: {fileID: 0}
+  loseMenu: {fileID: 0}
   battleUI: {fileID: 0}
   gameplayControls:
   - {fileID: 0}
@@ -98236,8 +98270,6 @@ MonoBehaviour:
     successHeading: Sorted Phising Email
   disguisedForm: {fileID: 229979874}
   revealedForm: {fileID: 870244317}
-  audioSource: {fileID: 0}
-  squeakSound: {fileID: 0}
 --- !u!135 &1538644863
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -117778,8 +117810,6 @@ MonoBehaviour:
     successHeading: PHISHING SCAM IDENTIFIED!
   disguisedForm: {fileID: 0}
   revealedForm: {fileID: 0}
-  audioSource: {fileID: 0}
-  squeakSound: {fileID: 0}
 --- !u!135 &1844957164
 SphereCollider:
   m_ObjectHideFlags: 0

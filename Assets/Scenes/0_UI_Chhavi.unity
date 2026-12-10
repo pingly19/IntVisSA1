@@ -2385,7 +2385,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &603323437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3335,7 +3335,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -16, y: 177}
+  m_AnchoredPosition: {x: -16, y: 370}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &920627048
@@ -3385,8 +3385,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 72
+  m_fontSizeBase: 72
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3424,7 +3424,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 6.7354136, y: -93.38089, z: -23.573929, w: 0}
+  m_margin: {x: -50.943047, y: -93.38089, z: -54.816658, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3472,7 +3472,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 0, y: 130}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &977741984
@@ -3498,10 +3498,10 @@ MonoBehaviour:
   m_text: "Educational references:\n\n1. Email security and suspicious sender identification\n2.
     Fraudulent links and social engineering\n3. Phishing awareness\n\nAsset credits:\n\nAll
     third-party assets are used under the Standard Unity Asset Store EULA. All the
-    assets are sourced from the Unity Asset Store.\n\nCredits:\n\nSpecial thanks
-    to our professor Brian Loranger for his guidance, support, and feedback throughout
-    the development of this project.\n \nCreated by:\nChhavi Gupta   \nMili Chandola  
-    \nShaurya Priyadarshi  "
+    assets are sourced from the Unity Asset Store and skfc.ly .The audio files are
+    sourced from pixabay.com.\n\nCredits:\n\nSpecial thanks to our professor Brian
+    Loranger for his guidance, support, and feedback throughout the development of
+    this project.\n \nCreated by:\nChhavi Gupta   \nMili Chandola   \nShaurya Priyadarshi  "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3528,8 +3528,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
-  m_fontSizeBase: 22
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3567,7 +3567,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -437.80457, y: -221.2237, z: -435.55978, w: -281.25436}
+  m_margin: {x: -731.0042, y: -221.2237, z: -755.1962, w: -562.0875}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -4147,8 +4147,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5307,6 +5307,8 @@ MonoBehaviour:
   sourcesPanel: {fileID: 603323436}
   instructionsPanel: {fileID: 1058203124}
   pauseButton: {fileID: 1601985999}
+  winMenu: {fileID: 0}
+  loseMenu: {fileID: 0}
   battleUI: {fileID: 0}
   gameplayControls: []
   lockCursorDuringGameplay: 0
@@ -5615,8 +5617,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -275}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 0, y: -460}
+  m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1613301299
 MonoBehaviour:
@@ -6156,7 +6158,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1968524930
 RectTransform:
   m_ObjectHideFlags: 0
