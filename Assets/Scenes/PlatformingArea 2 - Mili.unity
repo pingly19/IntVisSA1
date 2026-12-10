@@ -13658,8 +13658,8 @@ MonoBehaviour:
   - crane_spam_01
   goodEndingEnemy: {fileID: 2062073440}
   badEndingEnemy: {fileID: 1089170824}
-  goodEndingPanel: {fileID: 1125598247}
-  badEndingPanel: {fileID: 1125598246}
+  goodEndingPanel: {fileID: 1207260114}
+  badEndingPanel: {fileID: 1207260113}
 --- !u!135 &222308405
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -73190,7 +73190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: lockCursorDuringGameplay
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: gameplayControls.Array.size
@@ -77966,6 +77966,16 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1205939147}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1207260113 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2249983201997619713, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 1125598242}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1207260114 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4768337995642015973, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 1125598242}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1213192059
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88633,15 +88643,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4234fd565bd73154284b64b1fe0a2aca, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.31189346
+      value: 56.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4234fd565bd73154284b64b1fe0a2aca, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.45961428
+      value: 2.9
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4234fd565bd73154284b64b1fe0a2aca, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.16327333
+      value: 30.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4234fd565bd73154284b64b1fe0a2aca, type: 3}
       propertyPath: m_LocalRotation.w
@@ -131315,7 +131325,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2062073441
 Transform:
   m_ObjectHideFlags: 0
