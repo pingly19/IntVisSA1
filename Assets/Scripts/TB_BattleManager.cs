@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class BattleManager : MonoBehaviour
 {
@@ -244,6 +245,16 @@ public class BattleManager : MonoBehaviour
 
             UpdateButtons();
         }
+    }
+
+    void Update()
+    {   
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                if (audioSource != null && squeakSound != null && !audioSource.isPlaying)
+                audioSource.PlayOneShot(squeakSound);
+            }
+
     }
 
     void SetArenaEnemyModel()
