@@ -11391,6 +11391,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 1061150670590508731, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1690980026564830442, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_UiScaleMode
       value: 1
@@ -11528,12 +11532,20 @@ PrefabInstance:
       value: GameplayCanvas
       objectReference: {fileID: 0}
     - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: winMenu
+      value: 
+      objectReference: {fileID: 2016024742}
+    - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: battleUI
       value: 
       objectReference: {fileID: 1281045564}
     - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: loseMenu
+      value: 
+      objectReference: {fileID: 2016024741}
+    - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: playGame
-      value: PlatformingArea 2 - Mili
+      value: PlatformingArea 2 Chhavi
       objectReference: {fileID: 0}
     - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: sceneRole
@@ -11564,6 +11576,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+--- !u!1 &2016024741 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2249983201997619713, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 2016024740}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2016024742 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4768337995642015973, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 2016024740}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2031518001
 GameObject:
   m_ObjectHideFlags: 0

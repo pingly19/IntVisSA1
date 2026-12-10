@@ -20,26 +20,13 @@ public class FinalBossController : MonoBehaviour
     public GameObject goodEndingPanel;
     public GameObject badEndingPanel;
 
-    [Header("Game UI Reference")]
-    public GameUI gameUI;
-
     private bool playerInRange = false;
     private bool allEnemiesDefeated;
-    private bool endingTriggered = false;
 
     void Start()
     {
-        RefreshEnding();
+        Time.timeScale = 1f;
 
-        if (goodEndingPanel != null)
-            goodEndingPanel.SetActive(false);
-
-        if (badEndingPanel != null)
-            badEndingPanel.SetActive(false);
-    }
-
-    void RefreshEnding()
-    {
         allEnemiesDefeated =
             GameSession.AreAllEnemiesDefeated(requiredEnemyIds);
 
@@ -50,16 +37,16 @@ public class FinalBossController : MonoBehaviour
 
         if (badEndingEnemy != null)
             badEndingEnemy.SetActive(!allEnemiesDefeated);
+
+        if (goodEndingPanel != null)
+            goodEndingPanel.SetActive(false);
+
+        if (badEndingPanel != null)
+            badEndingPanel.SetActive(false);
     }
 
     void Update()
     {
-        if (endingTriggered)
-            return;
-
-        if (gameUI != null && !gameUI.IsPlaying)
-            return;
-
         if (playerInRange && Keyboard.current != null)
         {
             if (Keyboard.current.eKey.wasPressedThisFrame)
@@ -74,9 +61,6 @@ public class FinalBossController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = true;
-
-            RefreshEnding();
-
             Debug.Log("Press E to interact with the final enemy!");
         }
     }
@@ -91,51 +75,24 @@ public class FinalBossController : MonoBehaviour
 
     void OpenEndingPanel()
     {
-        RefreshEnding();
+        Time.timeScale = 0f;
 
-        if (gameUI != null)
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        if (allEnemiesDefeated)
         {
-            if (allEnemiesDefeated)
-            {
-                if (gameUI.winMenu == null)
-                {
-                    Debug.LogWarning("WinMenu is not assigned.");
-                    return;
-                }
+            if (goodEndingPanel != null)
+                goodEndingPanel.SetActive(true);
 
-                gameUI.ShowWinScreen();
-            }
-            else
-            {
-                if (gameUI.loseMenu == null)
-                {
-                    Debug.LogWarning("LoseMenu is not assigned.");
-                    return;
-                }
-
-                gameUI.ShowLoseScreen();
-            }
+            Debug.Log("GOOD ENDING PANEL OPENED");
         }
         else
         {
-            // Preserve existing behaviour in other scenes
-            GameObject panel = allEnemiesDefeated
-                ? goodEndingPanel
-                : badEndingPanel;
+            if (badEndingPanel != null)
+                badEndingPanel.SetActive(true);
 
-            if (panel == null)
-            {
-                Debug.LogWarning("Ending panel is not assigned.");
-                return;
-            }
-
-            panel.SetActive(true);
+            Debug.Log("BAD ENDING PANEL OPENED");
         }
-
-        endingTriggered = true;
-
-        Debug.Log(allEnemiesDefeated
-            ? "GOOD ENDING PANEL OPENED"
-            : "BAD ENDING PANEL OPENED");
     }
 }
