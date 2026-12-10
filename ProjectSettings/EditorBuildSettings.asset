@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/PlatformingArea 2.unity
     guid: b9dc80daa8791454db830556e2de7f17
+  - enabled: 1
+    path: Assets/Scenes/PlatformingArea 2 Chhavi.unity
+    guid: 247d2e2bf91ab6b41b91e6e00ceec1e9
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

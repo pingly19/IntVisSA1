@@ -13658,8 +13658,8 @@ MonoBehaviour:
   - crane_spam_01
   goodEndingEnemy: {fileID: 2062073440}
   badEndingEnemy: {fileID: 1089170824}
-  goodEndingPanel: {fileID: 1125598247}
-  badEndingPanel: {fileID: 1125598246}
+  goodEndingPanel: {fileID: 387331332}
+  badEndingPanel: {fileID: 2129761418}
 --- !u!135 &222308405
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -25629,6 +25629,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 309a28d2a29e34f189b93cd06500e2ac, type: 3}
   m_PrefabInstance: {fileID: 386605368}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &387331332 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4768337995642015973, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 1125598242}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &387571224
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29783,6 +29788,8 @@ MonoBehaviour:
     successHeading: SPAM EMAIL IDENTIFIED!
   disguisedForm: {fileID: 1617992662}
   revealedForm: {fileID: 1311324324}
+  audioSource: {fileID: 0}
+  squeakSound: {fileID: 0}
 --- !u!135 &460397855
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -68686,6 +68693,8 @@ MonoBehaviour:
     successHeading: Report Successful!
   disguisedForm: {fileID: 1382363430}
   revealedForm: {fileID: 312949732}
+  audioSource: {fileID: 0}
+  squeakSound: {fileID: 0}
 --- !u!135 &1054212201
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -71879,7 +71888,7 @@ Transform:
   m_GameObject: {fileID: 1107501837}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -74.68, y: 3.48, z: -0.193}
+  m_LocalPosition: {x: -55.41, y: 3.65, z: -0.193}
   m_LocalScale: {x: 1, y: 0.45341, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -71903,6 +71912,8 @@ MonoBehaviour:
   coyoteTime: 0.15
   jumpBufferTime: 0.12
   playerVisual: {fileID: 1861999477}
+  audioSource: {fileID: 0}
+  squeakSound: {fileID: 0}
 --- !u!54 &1107501843
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -98225,6 +98236,8 @@ MonoBehaviour:
     successHeading: Sorted Phising Email
   disguisedForm: {fileID: 229979874}
   revealedForm: {fileID: 870244317}
+  audioSource: {fileID: 0}
+  squeakSound: {fileID: 0}
 --- !u!135 &1538644863
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -117765,6 +117778,8 @@ MonoBehaviour:
     successHeading: PHISHING SCAM IDENTIFIED!
   disguisedForm: {fileID: 0}
   revealedForm: {fileID: 0}
+  audioSource: {fileID: 0}
+  squeakSound: {fileID: 0}
 --- !u!135 &1844957164
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -134436,6 +134451,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7612170658942114956, guid: d604e0502a589634badebaff69ff1e21, type: 3}
   m_PrefabInstance: {fileID: 462995915}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2129761418 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2249983201997619713, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 1125598242}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &2131011658 stripped
 Transform:
