@@ -18029,6 +18029,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: b55b61236e52a4cbab3506d79e3488c4, type: 3}
   m_PrefabInstance: {fileID: 266198101}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &266341907 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8909041697911598847, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 1125598242}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
+--- !u!114 &266341908 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5978155978960328289, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 1125598242}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &266865769
 GameObject:
   m_ObjectHideFlags: 0
@@ -72851,6 +72873,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1189301854124493623, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189301854124493623, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1189301854124493623, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1264734561611145564, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -72987,6 +73021,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3571218866288677199, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571218866288677199, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4810866637835351834, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -73056,8 +73098,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5978155978960328289, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5978155978960328289, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 246465981}
+    - target: {fileID: 5978155978960328289, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetVolume
       objectReference: {fileID: 0}
     - target: {fileID: 6167722224071604730, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -73159,6 +73209,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6924412609202356832, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6924412609202356832, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6924412609202356832, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6924412609202356832, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 7081085362861668477, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -73232,6 +73298,14 @@ PrefabInstance:
       value: PlatformingArea 2 - Mili
       objectReference: {fileID: 0}
     - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: volumeSlider
+      value: 
+      objectReference: {fileID: 266341908}
+    - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: fullscreenToggle
+      value: 
+      objectReference: {fileID: 266341907}
+    - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: lockCursorDuringGameplay
       value: 1
       objectReference: {fileID: 0}
@@ -73268,8 +73342,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8909041697911598847, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8909041697911598847, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 246465981}
+    - target: {fileID: 8909041697911598847, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetFullscreen
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -90490,6 +90572,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   lockCursorDuringGameplay: 0
+  volumeSlider: {fileID: 0}
+  fullscreenToggle: {fileID: 0}
 --- !u!4 &1418211546
 Transform:
   m_ObjectHideFlags: 0

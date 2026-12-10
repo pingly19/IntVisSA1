@@ -614,7 +614,7 @@ MonoBehaviour:
       - m_Target: {fileID: 1546810880}
         m_TargetAssemblyTypeName: GameUI, Assembly-CSharp
         m_MethodName: SetFullscreen
-        m_Mode: 6
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -754,7 +754,7 @@ MonoBehaviour:
       - m_Target: {fileID: 1546810880}
         m_TargetAssemblyTypeName: GameUI, Assembly-CSharp
         m_MethodName: SetVolume
-        m_Mode: 4
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5312,6 +5312,8 @@ MonoBehaviour:
   battleUI: {fileID: 0}
   gameplayControls: []
   lockCursorDuringGameplay: 0
+  volumeSlider: {fileID: 99279350}
+  fullscreenToggle: {fileID: 42714428}
 --- !u!4 &1546810881
 Transform:
   m_ObjectHideFlags: 0

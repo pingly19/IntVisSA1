@@ -3147,6 +3147,17 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &588072940 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5978155978960328289, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 2016024740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &604202972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5950,6 +5961,17 @@ Transform:
   - {fileID: 768790686}
   m_Father: {fileID: 2031518002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1116968024 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8909041697911598847, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+  m_PrefabInstance: {fileID: 2016024740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Toggle
 --- !u!1001 &1122354879
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11389,6 +11411,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 5978155978960328289, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6893606225343948700, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -11514,6 +11540,14 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: volumeSlider
+      value: 
+      objectReference: {fileID: 588072940}
+    - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: fullscreenToggle
+      value: 
+      objectReference: {fileID: 1116968024}
+    - target: {fileID: 8042128796235059882, guid: d4bfaef857927964286beda8427ceb58, type: 3}
       propertyPath: gameplayControls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -11521,6 +11555,10 @@ PrefabInstance:
       propertyPath: 'gameplayControls.Array.data[0]'
       value: 
       objectReference: {fileID: 1233134923}
+    - target: {fileID: 8909041697911598847, guid: d4bfaef857927964286beda8427ceb58, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class GameUI : MonoBehaviour
 {
@@ -27,6 +28,12 @@ public class GameUI : MonoBehaviour
     public Behaviour[] gameplayControls;
 
     public bool lockCursorDuringGameplay = false;
+    [Header("Audio Settings")]
+    public Slider volumeSlider;
+    [Header("Display Settings")]
+    public Toggle fullscreenToggle;
+
+    private const string VolumeKey = "MasterVolume";
 
     // UPDATED: Added Win and Lose states
     private enum State
@@ -51,9 +58,20 @@ public class GameUI : MonoBehaviour
 
     void Start()
     {
-        Apply(sceneRole == SceneRole.MainMenu
-            ? State.Menu
-            : State.Playing);
+    float savedVolume = Mathf.Clamp01(
+        PlayerPrefs.GetFloat(VolumeKey, 1f));
+
+    AudioListener.volume = savedVolume;
+
+    if (volumeSlider != null)
+        volumeSlider.SetValueWithoutNotify(savedVolume);
+
+    if (fullscreenToggle != null)
+        fullscreenToggle.SetIsOnWithoutNotify(Screen.fullScreen);
+
+    Apply(sceneRole == SceneRole.MainMenu
+        ? State.Menu
+        : State.Playing);
     }
 
     void Update()
@@ -315,7 +333,15 @@ public class GameUI : MonoBehaviour
 
     public void OpenOptions()
     {
-        OpenPanel(optionsMenu, State.Options);
+    if (volumeSlider != null)
+        volumeSlider.SetValueWithoutNotify(
+            AudioListener.volume);
+
+    if (fullscreenToggle != null)
+        fullscreenToggle.SetIsOnWithoutNotify(
+            Screen.fullScreen);
+
+    OpenPanel(optionsMenu, State.Options);
     }
 
     public void CloseOptions()
@@ -367,7 +393,12 @@ public class GameUI : MonoBehaviour
 
     public void SetVolume(float value)
     {
-        AudioListener.volume = Mathf.Clamp01(value);
+    float volume = Mathf.Clamp01(value);
+
+    AudioListener.volume = volume;
+
+    PlayerPrefs.SetFloat(VolumeKey, volume);
+    PlayerPrefs.Save();
     }
 
     public void SetFullscreen(bool value)
